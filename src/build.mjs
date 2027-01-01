@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { addCatalog } from './catalog.mjs';
@@ -9,6 +10,14 @@ import { renderPage } from './template.mjs';
 const root = resolve(import.meta.dirname, '..');
 const pageRoute = /^\/(?:[A-Za-z0-9_][A-Za-z0-9_.-]*\/)*$|^\/404\.html$/;
 const assetRoute = /^(?:\/[A-Za-z0-9_][A-Za-z0-9_.-]*)+\.(?:css|js|png|jpe?g|gif|webp)$/;
+
+function readInput({ source, sha256 }) {
+  const bytes = readFileSync(resolve(root, source));
+  if (sha256 && createHash('sha256').update(bytes).digest('hex') !== sha256) {
+    throw new Error(`${source}: snapshot digest mismatch`);
+  }
+  return bytes;
+}
 
 export function build({ pages = sitePages, assets = siteAssets, outputRoot = root, catalog } = {}) {
   const inventory = new Map();
@@ -25,11 +34,11 @@ export function build({ pages = sitePages, assets = siteAssets, outputRoot = roo
 
   for (const asset of assets) {
     claim(asset, assetRoute);
-    files.set(asset.route, readFileSync(resolve(root, asset.source)));
+    files.set(asset.route, readInput(asset));
   }
   for (const page of pages) {
     claim(page, pageRoute);
-    const markdown = page.markdown ?? readFileSync(resolve(root, page.source), 'utf8');
+    const markdown = page.markdown ?? readInput(page).toString('utf8');
     inventory.set(page.route, { ...page, ...renderMarkdown(markdown, page) });
   }
 

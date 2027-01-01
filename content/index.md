@@ -1,14 +1,14 @@
 # Generate code from *Smithy models*
 
-Smithplates generates HTTP clients, server routes and database code. You write the service logic.
+A Smithy model describes your API’s operations and data types. Smithplates generates HTTP clients, server routes and database code. You write the service logic.
 
-[Get started](/get-started/) [Use an existing model](smithplates:docs/usage/README.md)
+[Get started](/get-started/) [Use an existing Smithy model](smithplates:docs/usage/README.md)
 
 ## Try it locally
 
-- [HTTP quickstart](smithplates:docs/tutorials/http.md)
-- [SQLite quickstart](smithplates:docs/tutorials/sqlite.md)
-- [Petstore example](smithplates:example/README.md)
+- [HTTP quickstart](smithplates:docs/tutorials/http.md) Prebuilt CLI: x86-64 Linux
+- [SQLite quickstart](smithplates:docs/tutorials/sqlite.md) Prebuilt CLI: x86-64 Linux
+- [Petstore example](smithplates:example/README.md) No Smithplates install needed
 
 ## A health check, file by file
 
@@ -62,7 +62,7 @@ class SystemApi(SystemApiServiceProtocol):
 
 `GET /health: 200 ok`
 
-The generated route calls your `health_check` method. You decide what counts as healthy. Change the path in Smithy and regenerate both sides. The method stays in your application.
+The generated route calls your `health_check` method. You decide what counts as healthy. If you change the path in Smithy, regenerate both sides and update the raw request and printed path in `check_http.py`. Your `health_check` method stays the same.
 
 [Run the full HTTP quickstart](smithplates:docs/tutorials/http.md)
 

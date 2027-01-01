@@ -112,3 +112,17 @@ test('local search returns focus on dismissal and opens a result', async t => {
   await page.waitForURL(target);
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
 });
+
+test('project guides load local artwork and keyboard-accessible diagram source', async t => {
+  const page = await open(t, '/guides/project/', 320);
+  const image = page.locator('main img[src="/assets/guides/smithplates.png"]');
+  assert.ok(await image.evaluate(node => node.alt && node.complete && node.naturalWidth));
+  await page.goto(origin + '/guides/architecture/');
+  const disclosure = page.locator('main details').filter({ has: page.locator('code.language-mermaid') });
+  const summary = disclosure.locator('summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await disclosure.locator('pre code').first().isVisible());
+  assert.deepEqual(await violations(page), []);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});

@@ -1,12 +1,15 @@
 import GithubSlugger from 'github-slugger';
 import MarkdownIt from 'markdown-it';
+import { guideMarkdown, projectGuide } from './guide-markdown.mjs';
 
-const md = new MarkdownIt({ html: false });
-export const escapeHtml = md.utils.escapeHtml;
+const plain = new MarkdownIt({ html: false });
+export const escapeHtml = plain.utils.escapeHtml;
 
-export function renderMarkdown(markdown, { source, rewriteLink }) {
-  const env = {};
+export function renderMarkdown(markdown, { source, rewriteLink, [projectGuide]: guide }) {
+  const md = guide ? guideMarkdown : plain;
+  const env = { source, disclosures: 0, pipeline: guide?.path === 'docs/contributing/architecture.md' };
   const tokens = md.parse(markdown, env);
+  if (env.disclosures) throw new Error(`${source}: unclosed <details>`);
   const slugs = new GithubSlugger();
   const text = [];
   const titles = [];
@@ -39,9 +42,17 @@ export function renderMarkdown(markdown, { source, rewriteLink }) {
   if (titles.length !== 1 || !titles[0].trim()) {
     throw new Error(`${source}: expected exactly one nonempty level-one heading`);
   }
+  let body = md.renderer.render(tokens, md.options, env);
+  if (guide) {
+    const label = `${guide.repository} · ${guide.path} at ${guide.commit.slice(0, 12)}`;
+    body += `<p>Source: <a href="${escapeHtml(guide.url)}">${escapeHtml(label)}</a></p>\n`;
+    if (guide.license) {
+      body += `<details><summary>MIT license</summary><pre>${escapeHtml(guide.license)}</pre></details>\n`;
+    }
+  }
   return {
     title: titles[0],
-    body: md.renderer.render(tokens, md.options, env).replaceAll('<pre>', '<pre tabindex="0">'),
+    body: body.replaceAll('<pre>', '<pre tabindex="0">'),
     text: text.join(' ').replace(/\s+/g, ' ').trim(),
   };
 }

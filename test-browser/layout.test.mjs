@@ -120,7 +120,7 @@ test('home labels, code and task links are in reading order with and without Jav
     await page.keyboard.press('Tab');
     await focused(main.getByRole('link', { name: 'SQLite quickstart', exact: true }));
     for (const [label, path] of [
-      ['Use an existing model', 'docs/usage/README.md'], ['HTTP quickstart', 'docs/tutorials/http.md'],
+      ['Use an existing Smithy model', 'docs/usage/README.md'], ['HTTP quickstart', 'docs/tutorials/http.md'],
       ['SQLite quickstart', 'docs/tutorials/sqlite.md'], ['Petstore example', 'example/README.md'],
       ['Compare supported targets and limits', 'docs/usage/support.md'],
       ['Troubleshoot generation', 'docs/usage/troubleshooting.md'],

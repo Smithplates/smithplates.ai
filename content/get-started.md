@@ -4,7 +4,9 @@ Run a request through the Petstore with its checked-in code, or generate your ow
 
 ## Run the Petstore
 
-You can run the [Petstore example](smithplates:example/README.md) before installing Smithplates. Use Bash 4+, [uv](https://docs.astral.sh/uv/) and Python 3.12 with SQLite 3.35+. From the root of a Smithplates checkout, run:
+You can run the [Petstore example](smithplates:example/README.md) before installing Smithplates. Use Bash 4+, [uv](https://docs.astral.sh/uv/) and Python 3.12 with SQLite 3.35+.
+
+[Download the Smithplates source](smithplates:archive) and extract the archive. Open a terminal in the extracted folder containing `example/` and run:
 
 ```bash
 ./example/tests/run-tests.sh python python pet-crud-lifecycle

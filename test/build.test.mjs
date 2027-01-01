@@ -44,7 +44,7 @@ test('two clean builds produce only listed pages, assets and the same search dat
   const index = JSON.parse(first.get('search-index.json'));
   assert.deepEqual(index.map(page => page.route), [...inventory.keys()].filter(route => route !== '/404.html'));
   for (const { route } of fixtures) assert.ok(!inventory.has(route));
-  assert.equal(search(index, '  SQLite   QUICKSTART ', '/')[0].route, '/get-started/');
+  assert.equal(search(index, '  SQLite   REPOSITORY ', '/')[0].route, '/guides/sqlite/');
   assert.deepEqual(search(index, 'zzzz-no-results'), []);
 });
 
