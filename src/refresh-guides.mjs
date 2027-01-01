@@ -121,10 +121,9 @@ function checkPng(bytes, source) {
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const subtree = (sources, commit) => join(sources, 'smithplates', commit);
 
-function collect(pin, tree, destination) {
+function collect(pin, tree, destination, routes) {
   const { repository, commit } = pin;
   const files = [], upstream = {};
-  const routes = selected(repository);
   if (tree.read('LICENSE').toString() !== license) throw new Error(`${repository}: review changed LICENSE`);
   for (const [path, { type }] of tree.entries) {
     if (type === 'tree' || routes.has(path)) continue;
@@ -179,16 +178,16 @@ function upstreamChecker(trees, entries) {
   };
 }
 
-function collectGuides({ checkout, commit, providers = dirname(checkout), open = gitTree }, stage) {
+function collectGuides({ checkout, commit, providers = dirname(checkout), open = gitTree, select = selected }, stage) {
   checkCommit(commit);
   const core = open(checkout, commit, projectName);
   const destination = subtree(stage, commit);
-  const project = collect({ repository: projectName, commit }, core, destination);
+  const project = collect({ repository: projectName, commit }, core, destination, select(projectName));
   const trees = new Map([[projectName, core]]);
   project.providers = providerPins(core.read('rust/Cargo.lock').toString()).map(pin => {
     const tree = open(join(providers, basename(pin.repository)), pin.commit, pin.repository);
     trees.set(pin.repository, tree);
-    return collect(pin, tree, destination);
+    return collect(pin, tree, destination, select(pin.repository));
   });
   const entries = new Map([project, ...project.providers].map(entry => [entry.repository, entry]));
   return { project, verify: upstreamChecker(trees, entries) };
@@ -218,7 +217,7 @@ export async function refreshGuides(options, sources = resolve(import.meta.dirna
     const { siteWithGuides } = await import('./site.mjs');
     const validate = check => {
       const inputs = loadGuides(project, { sources: stage, verify: check });
-      return build({ ...siteWithGuides(inputs), outputRoot: stage });
+      return build({ ...siteWithGuides(inputs, options.sitePages), outputRoot: stage });
     };
     validate(verify);
     for (const repo of [project, ...project.providers]) repo.links = [...new Set(repo.links)].sort();

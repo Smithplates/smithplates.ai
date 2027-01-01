@@ -129,16 +129,20 @@ export function loadGuides(project, { sources = 'sources', verify } = {}) {
       if (asset) assets.push(input);
       else pages.push({
         ...input,
-        [projectGuide]: { repository, commit, path, url, license: path === 'README.md' ? license : undefined },
+        [projectGuide]: {
+          repository, commit, path, url,
+          checkout: entry === project ? undefined : entry.source,
+          license: path === 'README.md' ? license : undefined,
+        },
         rewriteLink: (url, context) => resolve(repo, path, url, context),
       });
     }
   }
   for (const name of dependencies) if (!repos.has(name)) throw new Error(`Missing provider pin: ${name}`);
   function projectLink(url, context = {}) {
-    if (url === 'smithplates:archive') return `https://github.com/${projectName}/archive/${project.commit}.tar.gz`;
+    if (url === 'smithplates:archive') return `https://github.com/${project.repository}/archive/${project.commit}.tar.gz`;
     if (!url.startsWith('smithplates:')) return url;
     return resolve(repos.get(projectName), 'README.md', url.slice('smithplates:'.length), context);
   }
-  return { pages, assets, projectLink };
+  return { project, pages, assets, projectLink };
 }

@@ -4,8 +4,10 @@ import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { test } from 'node:test';
 import project from '../sources/smithplates.json' with { type: 'json' };
-import { license, loadGuides } from '../src/guides.mjs';
+import { build } from '../src/build.mjs';
+import { license, loadGuides, selected } from '../src/guides.mjs';
 import { providerPins, refreshGuides } from '../src/refresh-guides.mjs';
+import { siteWithGuides } from '../src/site.mjs';
 
 const next = 'a'.repeat(40);
 const lock = project.providers.map(({ repository, version, commit }) =>
@@ -102,6 +104,49 @@ test('a new pin updates the guides and source links together; replay and rollbac
   await refreshGuides(updated, sources);
   assert.deepEqual(snapshot(sources), second);
   await refreshGuides(fixture(project.commit), sources);
+  assert.deepEqual(snapshot(sources), original);
+});
+
+test('candidate footers, home credits and source archive use the same pending revision', async t => {
+  const sources = workspace(t);
+  const candidate = await refreshGuides(fixture(next), sources);
+  const site = siteWithGuides(loadGuides(candidate, { sources }));
+  const inventory = build({ ...site, outputRoot: sources });
+  const github = `https://github.com/${project.repository}`;
+  for (const { route, html } of inventory.values()) {
+    const footer = html.match(/<footer>([\s\S]*?)<\/footer>/)[1];
+    assert.ok(footer.includes(`href="${github}/tree/${next}">Smithplates source at ${next.slice(0, 7)}</a>`), route);
+    assert.ok(!footer.includes(project.commit), route);
+    if (route === '/') {
+      for (const path of ['docs/art/smithplates.png', 'docs/tutorials/http.md']) {
+        assert.ok(footer.includes(`href="${github}/blob/${next}/${path}"`), path);
+      }
+    }
+  }
+  const start = inventory.get('/get-started/');
+  assert.ok(start.links.some(link => link.url === `${github}/archive/${next}.tar.gz`));
+});
+
+test('rollback requires restoring both selection rules and authored links before refresh', async t => {
+  const sources = workspace(t);
+  const original = snapshot(sources);
+  const path = 'docs/usage/new.md';
+  const select = repository => {
+    const routes = selected(repository);
+    if (repository === project.repository) routes.set(path, '/guides/new/');
+    return routes;
+  };
+  const sitePages = [{ route: '/', source: 'site.md', markdown: `# Site\n\n[New guide](smithplates:${path})` }];
+  const updated = fixture(next, files => files.set(path, '# New guide\n'));
+  await refreshGuides({ ...updated, select, sitePages }, sources);
+  const active = snapshot(sources);
+
+  const previous = fixture(project.commit);
+  await assert.rejects(refreshGuides({ ...previous, select, sitePages }, sources), /new\.md: missing regular file/);
+  assert.deepEqual(snapshot(sources), active);
+  await assert.rejects(refreshGuides({ ...previous, sitePages }, sources), /site\.md:3: missing source .*new\.md/);
+  assert.deepEqual(snapshot(sources), active);
+  await refreshGuides(previous, sources);
   assert.deepEqual(snapshot(sources), original);
 });
 

@@ -7,8 +7,9 @@ digests of local copies. `upstream` groups exclusions by reason. `links`
 records the other Git paths and fragments checked during import.
 
 The build reads `sources/smithplates/<aggregate commit>/<repository>/`
-offline. Keep the Markdown and image bytes unchanged. Make editorial changes
-in the source project and refresh after the changes reach public `main`.
+offline. `.gitattributes` preserves the original snapshot bytes and enforces
+LF line endings for the manifest. Make editorial changes in the source
+project and refresh after the changes reach public `main`.
 
 ## Select the inputs
 
@@ -63,16 +64,45 @@ external web links manually. Preview with `npm run serve`:
    as rendered and compare the results with the guides. The CLI artifact
    can come from an earlier build. Use the build ID, commit and checksum in
    `/guides/rust-install/` for that download.
-2. Check `/guides/examples/` against the same project commit. Check a
-   provider's **Source** link against its own revision in `rust/Cargo.lock`.
-3. Review the rendered changes and include the manifest, snapshot directory
-   and affected site links in one change. Git rename detection helps compare
-   files across the two revision directories.
+2. Check `/guides/examples/`, the footer, home credits and Get Started
+   download against the same project commit. Each provider guide links to
+   its own checkout above the commands. Check that link and the **Source**
+   link against the provider revision in `rust/Cargo.lock`.
+3. Review the rendered pages. Commit the manifest, snapshots, site links
+   and selection rules together.
 
-To roll back, repeat the refresh with the previous full commit ID and restore
-any site links changed with that pin. For an offline rollback without the
-project clones, revert the site change containing the manifest, snapshots
-and links together. Rerun the checks and rebuild `dist/`.
+## Roll back
+
+Start with a clean site checkout. Set `previous_site` to the last reviewed
+**site** commit with the desired guides. Use the same `project` and
+`providers` directories as for a refresh.
+
+1. **Before running the importer**, restore site links and selection rules
+   that depend on files, routes or headings missing at the earlier pin.
+   Review the changes in `content/` and `src/`, including `selected()` in
+   `src/guides.mjs` and `excluded()` in `src/refresh-guides.mjs`. Select
+   only the relevant hunks. Leave the active manifest and snapshots intact.
+
+   ```sh
+   git restore -p --source="$previous_site" -- content src
+   git diff -- content src
+   ```
+
+2. Read the earlier **project** commit from that site's manifest and refresh.
+   A stale selection fails during collection; a stale link fails during the
+   candidate build. Restore any missed changes before retrying.
+
+   ```sh
+   pin=$(git show "$previous_site:sources/smithplates.json" |
+     node -p "JSON.parse(require('node:fs').readFileSync(0, 'utf8')).commit")
+   node src/refresh-guides.mjs "$project" "$pin" "$providers"
+   git diff "$previous_site" -- sources/smithplates.json
+   git status --short -- sources/smithplates
+   ```
+
+Without the project clones, revert the complete site update, including
+links, rules, manifest and snapshots together. In either case, rerun
+`npm test`, `npm run build` and `npm run test:browser` and review the diff.
 
 ## Scope
 

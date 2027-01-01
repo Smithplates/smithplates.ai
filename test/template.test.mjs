@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { renderMarkdown } from '../src/markdown.mjs';
+import { project } from '../src/site.mjs';
 import { renderPage } from '../src/template.mjs';
 import { fixtures } from './fixtures/pages.mjs';
 
@@ -8,7 +9,7 @@ const post = fixtures.find(page => page.article);
 
 function articlePage(article) {
   const content = renderMarkdown('# A report\n\n## Use `--help` & [read](#a-report)\n', post);
-  return renderPage({ route: post.route, ...content, article }, [{ route: '/blog/', title: 'Blog' }]);
+  return renderPage({ route: post.route, ...content, article }, [{ route: '/blog/', title: 'Blog' }], project);
 }
 
 test('article metadata is optional, escaped and independent of the body and local timezone', () => {

@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
 import { build } from '../src/build.mjs';
 import { createServer } from '../src/server.mjs';
-import { pages, projectLink } from '../src/site.mjs';
+import { pages, project, projectLink } from '../src/site.mjs';
 import { renderPage } from '../src/template.mjs';
 import { fixtures } from '../test/fixtures/pages.mjs';
 import { violations } from './axe.mjs';
@@ -312,7 +312,7 @@ test('a long line inside closed details gets controls on opening and retains exp
   const body = `<h1>Code</h1><details><summary>Example</summary>
     <pre tabindex="0"><code>${'long_line'.repeat(32)}</code></pre></details>`;
   await page.route(url, route => route.fulfill({
-    contentType: 'text/html', body: renderPage({ route: '/long-line/', title: 'Code', body }, []),
+    contentType: 'text/html', body: renderPage({ route: '/long-line/', title: 'Code', body }, [], project),
   }));
   await page.goto(url);
   const summary = page.locator('main summary');

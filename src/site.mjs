@@ -1,8 +1,5 @@
-import project from '../sources/smithplates.json' with { type: 'json' };
+import manifest from '../sources/smithplates.json' with { type: 'json' };
 import { loadGuides } from './guides.mjs';
-
-export const github = `https://github.com/${project.repository}`;
-export const revision = project.commit;
 
 const sitePages = [
   { route: '/', source: 'content/index.md', layout: 'home' },
@@ -24,8 +21,8 @@ const siteAssets = [
   { route: '/assets/smithplates.webp', source: 'assets/smithplates.webp' },
 ];
 
-export function siteWithGuides(guides) {
-  const authored = sitePages.map(page => ({ ...page, rewriteLink: guides.projectLink }));
+export function siteWithGuides(guides, authoredPages = sitePages) {
+  const authored = authoredPages.map(page => ({ ...page, rewriteLink: guides.projectLink }));
   const labels = {
     '/guides/http/': ['HTTP quickstart'],
     '/guides/sqlite/': ['SQLite quickstart'],
@@ -33,9 +30,9 @@ export function siteWithGuides(guides) {
     '/guides/support/': ['Target matrix'],
   };
   const imported = guides.pages.map(page => ({ ...page, keywords: labels[page.route] }));
-  return { pages: [...authored, ...imported], assets: [...siteAssets, ...guides.assets] };
+  return { project: guides.project, pages: [...authored, ...imported], assets: [...siteAssets, ...guides.assets] };
 }
 
-const guides = loadGuides(project);
+const guides = loadGuides(manifest);
 export const { projectLink } = guides;
-export const { pages, assets } = siteWithGuides(guides);
+export const { project, pages, assets } = siteWithGuides(guides);

@@ -31,6 +31,12 @@ test('published guides have pinned provenance; upstream-only pages stay out of s
       if (!path.endsWith('.md')) continue;
       const page = inventory.get(route);
       assert.ok(page.links.some(link => link.url === url), url);
+      if (repo !== project) {
+        const heading = page.html.match(/<header class="heading">([\s\S]*?)<\/header>/)[1];
+        const label = `${repo.repository} at ${repo.commit.slice(0, 12)}`;
+        assert.ok(heading.includes(`href="${repo.source}">${label}</a>`), route);
+        assert.ok(page.html.indexOf(heading) < page.html.indexOf('<pre'), route);
+      }
       assert.ok(index.some(entry => entry.route === route && entry.title === page.title), route);
       assert.doesNotMatch(page.body, /(?:href|src)="(?:smithplates:|https:\/\/github\.com\/Smithplates\/[^/]+\/(?:tree|blob)\/main\/)/);
     }

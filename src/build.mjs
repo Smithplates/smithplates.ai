@@ -4,7 +4,7 @@ import { dirname, join, posix, resolve } from 'node:path';
 import { addCatalog } from './catalog.mjs';
 import { checkLinks, inspectPage } from './check.mjs';
 import { renderMarkdown } from './markdown.mjs';
-import { assets as siteAssets, pages as sitePages } from './site.mjs';
+import * as site from './site.mjs';
 import { renderPage } from './template.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -19,7 +19,9 @@ function readInput({ source, sha256 }) {
   return bytes;
 }
 
-export function build({ pages = sitePages, assets = siteAssets, outputRoot = root, catalog } = {}) {
+export function build({
+  pages = site.pages, assets = site.assets, project = site.project, outputRoot = root, catalog,
+} = {}) {
   const inventory = new Map();
   const files = new Map();
   const claimed = new Map();
@@ -46,7 +48,7 @@ export function build({ pages = sitePages, assets = siteAssets, outputRoot = roo
   const entries = [...inventory.values()];
   const navigation = entries.filter(page => page.nav);
   for (const page of entries) {
-    page.html = renderPage(page, navigation);
+    page.html = renderPage(page, navigation, project);
     Object.assign(page, inspectPage(page.html, page.source));
   }
   const index = entries.filter(page => page.route !== '/404.html')
