@@ -22,7 +22,9 @@ The home illustration comes from `docs/art/smithplates.png` in the pinned [Smith
 
 ## Type and color
 
-The stylesheet uses local fonts: system sans for documentation, Georgia or a serif fallback for headings and articles, and monospace for code. Body text starts at `1rem`, documentation at `1.1rem` and articles at `1.2rem`. Prose stays within `72ch`. The code columns stack below `73rem` of available space. Below `60rem`, navigation collapses and the contents move above the text.
+The stylesheet uses local fonts: system sans for documentation, Georgia or a serif fallback for headings and articles, and monospace for code. Body text starts at `1rem`, documentation at `1.1rem` and articles at `1.2rem`. Prose stays within `72ch`.
+
+The code columns stack below `73rem` of available space. Below `60rem`, navigation collapses and the contents move above the text. Below `44rem`, code wraps by default. Manual choices for each listing and the contents persist across resizes until the next page load.
 
 | Use | Foreground / background | Contrast |
 | --- | --- | ---: |
@@ -43,6 +45,8 @@ Repeat these paths with a keyboard and screen reader:
 - Home → Get started → project setup. From “Try it locally”, reach both quickstarts and the Petstore. Find the existing-model path next to Get started.
 - Home → Reference → target matrix. Open “On this page” → Settings → HTTP settings. Find Troubleshooting in the same contents.
 - Search → enter a plugin name and version → Tab to the matching result → Enter. In the test build use `report plugin 1.0.0`. Check version selection on pages with multiple versions.
-- Tab to “Skip to content” and press Enter. Check the main heading, section order, press image description and visible focus. Escape returns focus to Menu, Search or the disclosure summary.
-- Tab into a long code block and use the arrow keys. Toggle Wrap and use Copy. Check the announcement and the pasted indentation. Copy needs clipboard access; the underlying code remains selectable.
-- Disable JavaScript. Check primary links, heading links and code scrolling. Repeat at 320 CSS pixels and 200% text. Only wide tables and code should scroll sideways.
+- “Skip to content” focuses the main content. “Back to top” focuses the masthead. Tab through the brand, navigation or Menu, and Search. Check the main heading, section order, press image description and visible focus. Escape returns focus to Menu, Search or the disclosure summary.
+- Resize Reference from desktop to mobile and back. “On this page” should collapse above the article and reopen in the sidebar. Open or close it manually, then resize again. Its state should hold.
+- When all lines fit on desktop, Tab should reach Copy and skip the code block. At 320 CSS pixels, long lines should wrap. Turn Wrap off, Tab to the code and scroll with the arrow keys. Resize twice and check your choice. Repeat inside a disclosure that started closed.
+- When a listing fits after resizing, Wrap disappears. If it had focus, check that focus moves to Copy or, without clipboard access, the code. Copy a wrapped listing and check the announcement and pasted indentation.
+- Disable JavaScript. Check primary links, heading links, narrow-screen wrapping and keyboard scrolling of long unwrapped lines. Repeat at 320 CSS pixels and 200% text. Only wide tables and unwrapped code should scroll sideways.

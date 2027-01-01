@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import { build } from '../src/build.mjs';
 import { createServer } from '../src/server.mjs';
 import { pages, projectLink } from '../src/site.mjs';
+import { renderPage } from '../src/template.mjs';
 import { fixtures } from '../test/fixtures/pages.mjs';
 import { violations } from './axe.mjs';
 
@@ -113,6 +114,8 @@ test('home labels, code and task links are in reading order with and without Jav
     assert.match(model, /@http\(method: "GET", uri: "\/health", code: 200\)/);
     assert.match(client, /request_url = f"\{self\._base_url\}\/health"/);
     assert.match(app, /async def health_check\(self\) -> HealthCheckOutput:\n {8}return HealthCheckOutput\(status="ok"\)/);
+    assert.ok(await main.locator('pre').evaluateAll(blocks => blocks.every(node =>
+      getComputedStyle(node).whiteSpace === 'pre-wrap' && node.scrollWidth <= node.clientWidth)));
     assert.equal(await page.getByRole('navigation', { name: 'Primary' }).isVisible(), !javaScriptEnabled);
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
@@ -132,6 +135,50 @@ test('home labels, code and task links are in reading order with and without Jav
     await page.setViewportSize({ width: 1440, height: 900 });
     assert.ok(await main.locator('pre').evaluateAll(blocks => blocks.every(node => node.scrollWidth <= node.clientWidth)));
   }
+});
+
+test('Back to top puts the masthead controls next in the tab order', async t => {
+  const page = await open(t);
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 760 });
+    await page.goto(`${origin}/reference/?width=${width}`);
+    await tabTo(page, page.getByRole('link', { name: 'Back to top' }));
+    await page.keyboard.press('Enter');
+    await focused(page.getByRole('banner'));
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    await page.keyboard.press('Tab');
+    await focused(page.getByRole('banner').getByRole('link', { name: 'Smithplates' }));
+    await page.keyboard.press('Tab');
+    if (width === 320) await focused(page.getByRole('button', { name: 'Menu' }));
+    else await focused(page.getByRole('navigation', { name: 'Primary' }).getByRole('link').first());
+    await tabTo(page, page.getByRole('button', { name: 'Search' }));
+  }
+});
+
+test('contents follow the sidebar until the reader opens or closes them', async t => {
+  const page = await open(t, { viewport: { width: 1440, height: 900 } });
+  await page.goto(`${origin}/reference/`);
+  const contents = page.getByRole('navigation', { name: 'On this page' });
+  const first = contents.getByRole('link').first();
+  const summary = contents.locator('summary');
+  const resize = width => page.setViewportSize({ width, height: 900 });
+  await tabTo(page, first);
+  await resize(320);
+  await first.waitFor({ state: 'hidden' });
+  await focused(summary);
+  await resize(1440);
+  await first.waitFor();
+  await resize(320);
+  await first.waitFor({ state: 'hidden' });
+  await page.keyboard.press('Space');
+  await first.waitFor();
+  await resize(1440);
+  await resize(320);
+  assert.ok(await first.isVisible());
+  await page.keyboard.press('Escape');
+  await resize(1440);
+  assert.ok(await first.isHidden());
+  await focused(summary);
 });
 
 test('keyboard: mobile menu, on-page links and the HTTP setting', async t => {
@@ -196,7 +243,7 @@ test('keyboard: dismiss search, reopen and visit a specific plugin version', asy
   assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Report plugin 1.0.0');
 });
 
-test('keyboard: scroll a long line, wrap it and copy the unmodified code', async t => {
+test('keyboard: unwrap on mobile, scroll a long line, rewrap and copy the unmodified code', async t => {
   const page = await open(t);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { value: {
@@ -211,7 +258,15 @@ test('keyboard: scroll a long line, wrap it and copy the unmodified code', async
   const pre = block.locator('pre');
   const wrap = block.getByRole('button', { name: 'Wrap system_client.py' });
   const copy = block.getByRole('button', { name: 'Copy system_client.py' });
-  await tabTo(page, pre);
+  await tabTo(page, wrap);
+  assert.equal(await wrap.getAttribute('aria-pressed'), 'true');
+  assert.equal(await pre.evaluate(node => node.tabIndex), -1);
+  await page.keyboard.press('Space');
+  assert.equal(await wrap.getAttribute('aria-pressed'), 'false');
+  await page.keyboard.press('Tab');
+  await focused(copy);
+  await page.keyboard.press('Tab');
+  await focused(pre);
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction(node => node.scrollLeft > 0, await pre.elementHandle());
   await page.keyboard.press('Shift+Tab');
@@ -228,4 +283,48 @@ test('keyboard: scroll a long line, wrap it and copy the unmodified code', async
   await page.keyboard.press('Enter');
   await block.getByText(/Copy failed/).waitFor();
   await focused(copy);
+});
+
+test('fitting code keeps Copy and skips Wrap and the scroll stop across resizes', async t => {
+  const page = await open(t);
+  await page.goto(origin);
+  const block = page.locator('.listing').first();
+  const wrap = block.getByRole('button', { name: /^Wrap / });
+  const copy = block.getByRole('button', { name: /^Copy / });
+  await tabTo(page, wrap);
+  await page.keyboard.press('Space');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await wrap.waitFor({ state: 'hidden' });
+  await focused(copy);
+  assert.equal(await page.getByRole('button', { name: /^Wrap / }).count(), 0);
+  assert.equal(await page.locator('.listing pre[tabindex="0"]').count(), 0);
+  await page.keyboard.press('Tab');
+  await focused(page.locator('.listing').nth(1).getByRole('button', { name: /^Copy / }));
+  await page.setViewportSize({ width: 320, height: 760 });
+  await wrap.waitFor();
+  assert.equal(await wrap.getAttribute('aria-pressed'), 'false');
+  assert.ok(await block.locator('pre').evaluate(node => node.tabIndex === 0 && node.scrollWidth > node.clientWidth));
+});
+
+test('a long line inside closed details gets controls on opening and retains explicit wrapping', async t => {
+  const page = await open(t, { viewport: { width: 1440, height: 900 } });
+  const url = `${origin}/long-line/`;
+  const body = `<h1>Code</h1><details><summary>Example</summary>
+    <pre tabindex="0"><code>${'long_line'.repeat(32)}</code></pre></details>`;
+  await page.route(url, route => route.fulfill({
+    contentType: 'text/html', body: renderPage({ route: '/long-line/', title: 'Code', body }, []),
+  }));
+  await page.goto(url);
+  const summary = page.locator('main summary');
+  const wrap = page.getByRole('button', { name: 'Wrap code' });
+  await summary.press('Enter');
+  await page.locator('[aria-pressed="false"]').waitFor();
+  assert.ok(await page.locator('pre').evaluate(node => node.tabIndex === 0 && node.scrollWidth > node.clientWidth));
+  await wrap.press('Space');
+  await summary.press('Space');
+  await page.setViewportSize({ width: 320, height: 760 });
+  await summary.press('Enter');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  assert.equal(await wrap.getAttribute('aria-pressed'), 'true');
+  assert.ok(await page.locator('pre').evaluate(node => node.tabIndex < 0 && node.scrollWidth <= node.clientWidth));
 });

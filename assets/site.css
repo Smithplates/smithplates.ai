@@ -67,6 +67,7 @@ hr { margin-block: 2em; border: 0; border-top: 1px solid var(--rule); }
   gap: .5rem clamp(.75rem, 2vw, 1.8rem);
 }
 .masthead { padding: 1.1rem 0; border-bottom: 4px double var(--ink); }
+.masthead:focus-visible { outline-offset: -3px; }
 .masthead a { color: var(--ink); text-decoration: none; font-weight: 600; padding-block: .45em; }
 .masthead a:hover, #primary-nav [aria-current] { text-decoration: underline .15em; color: var(--copper); }
 .masthead .brand {
@@ -238,7 +239,6 @@ pre {
   font: 1rem/1.55 var(--mono);
   tab-size: 4;
 }
-pre.wrapped { white-space: pre-wrap; overflow-wrap: anywhere; }
 pre mark { color: #ffba7a; background: none; font-weight: bold; }
 pre span { color: #8adfd8; }
 .listing pre, .example .listing { margin: 0; }
@@ -326,7 +326,7 @@ dialog a { display: block; padding-block: .3em; font-weight: 650; }
   .quickstarts a::after { float: right; }
   .print img { aspect-ratio: 2.2; }
   .example .spread > section:last-child { padding-left: 1rem; }
-  pre { padding: .85rem; }
+  pre { padding: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   th, td { padding-inline: .4em; }
   footer > div { align-items: start; flex-direction: column; }
   footer > div a:last-child { margin: 0; }

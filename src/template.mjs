@@ -140,7 +140,7 @@ export function renderPage(page, navigation) {
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
+  <header class="masthead" id="masthead" tabindex="-1">
     <a class="brand" href="/"${route === '/' ? ' aria-current="page"' : ''}>
       <img src="/assets/plate.png" width="40" height="40" alt="">Smithplates
     </a>
@@ -162,7 +162,7 @@ export function renderPage(page, navigation) {
   <footer>
     <div>${preview}
       <a href="${escapeHtml(github)}/tree/${revision}">Smithplates source at ${revision.slice(0, 7)}</a>
-      <a href="#main">Back to top</a>
+      <a href="#masthead">Back to top</a>
     </div>
     ${home ? credits() : ''}
   </footer>
