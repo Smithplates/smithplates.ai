@@ -32,13 +32,30 @@ test('empty registry explains review and points to bundled guides and the publis
   assert.doesNotMatch(page.html, /data-release|catalog-filters|Example\/Tools|{{catalog}}/);
 });
 
-test('the checked-in pin builds without any test packages or publisher downloads', t => {
+test('the catalog lists exactly the pinned releases and omits publisher downloads', t => {
   const catalog = readCatalog();
   const page = build({ outputRoot: workspace(t) }).get('/plugins/');
-  assert.ok(page.html.includes(`/tree/${catalog.registryCommit}/plugin_db`));
-  assert.doesNotMatch(page.html, /tool-bravo|ids-v2|api\.github\.com/);
-  assert.equal(page.html.match(/data-release /g)?.length ?? 0,
-    catalog.packages.reduce((sum, pkg) => sum + pkg.releases.length, 0));
+  const releases = catalog.packages.flatMap(pkg => pkg.releases);
+  const rendered = [...page.anchors].filter(id => /^release-\d+$/.test(id));
+  assert.deepEqual(rendered.sort(), releases.map(r => `release-${r.releaseId}`).sort());
+  const urls = new Set(page.links.map(link => link.url));
+  const registry = 'https://github.com/Smithplates/rusty-smithy-plugin-registry';
+  assert.ok(urls.has(`${registry}/tree/${catalog.registryCommit}/plugin_db`));
+  for (const { assets, metadata } of releases) {
+    for (const { url } of [...assets, metadata]) {
+      if (url) assert.ok(!urls.has(url), url);
+    }
+  }
+});
+
+test('publisher links preserve external path and fragment encodings', t => {
+  const root = fixture(t);
+  const urls = ['https://example.org/guides/caf%E9', 'https://example.org/guides/#caf%E9'];
+  edit(root, toolsFile, pkg => {
+    pkg.releases.forEach((release, i) => { release.manifest.documentation = urls[i]; });
+  });
+  const page = build({ catalog: readCatalog(root), outputRoot: workspace(t) }).get('/plugins/');
+  for (const url of urls) assert.ok(page.links.some(link => link.url === url), url);
 });
 
 test('one searchable page groups versions by publisher and retains warnings and model-only releases', t => {

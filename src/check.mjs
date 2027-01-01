@@ -24,17 +24,18 @@ export function checkLinks(inventory, assets) {
   for (const { source, route, links } of inventory.values()) {
     for (const { tag, url } of links) {
       const fail = reason => { throw new Error(`${source}: ${reason}: ${url}`); };
-      let target, path, fragment;
+      const target = URL.parse(url, origin + route);
+      if (!target) fail('invalid URL');
+      if (tag === 'a' && /^(https?:\/\/|mailto:)/i.test(url)) continue;
+      if (target.origin !== origin || URL.canParse(url) || /^[/\\]{2}/.test(url)) {
+        fail('expected a local URL');
+      }
+      let path, fragment;
       try {
-        target = new URL(url, origin + route);
         path = decodeURIComponent(target.pathname);
         fragment = decodeURIComponent(target.hash.slice(1));
       } catch {
         fail('invalid URL');
-      }
-      if (tag === 'a' && /^(https?:\/\/|mailto:)/i.test(url)) continue;
-      if (target.origin !== origin || URL.canParse(url) || /^[/\\]{2}/.test(url)) {
-        fail('expected a local URL');
       }
       if (tag === 'img' && (!assets.has(path) || !/\.(png|jpe?g|gif|webp)$/.test(path))) {
         fail('missing or unsupported image');

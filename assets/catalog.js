@@ -46,6 +46,8 @@ function update() {
 
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', update);
+// History navigation can restore form values after pageshow without firing input.
+window.addEventListener('pageshow', () => requestAnimationFrame(update));
 form.querySelector('button').addEventListener('click', () => {
   form.reset();
   update();

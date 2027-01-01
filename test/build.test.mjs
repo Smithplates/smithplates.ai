@@ -87,8 +87,12 @@ test('guide, article and versioned plugin resolve directly and through local sea
 for (const [name, markdown, error] of [
   ['missing page', '[Missing](/unknown/)', /missing page: \/unknown\//],
   ['broken fragment', '[Missing](/guides/#absent)', /missing fragment: \/guides\/#absent/],
+  ['invalid local path encoding', '[Guide](/caf%E9/)', /invalid URL: \/caf%E9\//],
+  ['invalid local fragment encoding', '[Guide](/guides/#caf%E9)', /invalid URL: \/guides\/#caf%E9/],
+  ['invalid external URL', '[Guide](https://example.org:99999/)', /invalid URL: https:/],
   ['missing image', '![Plot](plot.png)', /missing or unsupported image: plot.png/],
   ['remote image', '![Plot](https://example.org/plot.png)', /expected a local URL: https:/],
+  ['encoded remote image', '![Plot](https://example.org/caf%E9.png)', /expected a local URL: https:/],
   ['duplicate id', '## Main', /duplicate id "main"/],
 ]) {
   test(`build rejects ${name} and names the source file`, t => {
