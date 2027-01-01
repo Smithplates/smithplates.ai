@@ -13,9 +13,9 @@ function checkPath(root, path, directory, fail) {
   for (const part of path.split('/')) {
     file = join(file, part);
     const info = lstatSync(file, { throwIfNoEntry: false });
-    if (!info?.isDirectory() && !(file === target && !directory && info?.isFile())) {
-      fail('missing or unsafe repository path');
-    }
+    const expectFile = file === target && !directory;
+    if (expectFile && info?.isDirectory()) fail('repository directory link must end with /');
+    if (!(expectFile ? info?.isFile() : info?.isDirectory())) fail('missing or unsafe repository path');
   }
   return file;
 }

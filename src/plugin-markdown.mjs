@@ -41,17 +41,52 @@ publisher.inline.State = class extends publisher.inline.State {
   }
 };
 
-// An unresolved explicit reference would otherwise render as literal text.
-publisher.inline.ruler.after('link', 'missing_reference', (state, silent) => {
-  if (silent || state.src[state.pos] !== '[') return false;
-  const syntax = /\[([^[\]\\\n]+)\]\[([^[\]\\\n]*)\](?!\()/y;
-  syntax.lastIndex = state.pos;
-  const match = syntax.exec(state.src);
-  if (match && syntax.lastIndex <= state.posMax) {
-    throw new Error(`${state.env.source}:${state.sourceLine()}: missing reference [${match[2] || match[1]}]`);
-  }
+// Check after Markdown accepts valid links and images. Its label parser
+// handles nesting, escapes and code spans. Bare [words] can be prose.
+publisher.inline.ruler.after('image', 'missing_reference', (state, silent) => {
+  if (silent) return false;
+  const { src, pos, posMax, md } = state;
+  const image = src[pos] === '!';
+  const start = image ? pos + 1 : pos;
+  if (src[start] !== '[') return false;
+  const end = md.helpers.parseLinkLabel(state, start, !image);
+  if (end < 0) return false;
+
+  const next = end + 1;
+  let reference;
+  if (next < posMax && src[next] === '[') {
+    // Reference IDs allow escaped brackets but no nesting.
+    const syntax = /\[((?:\\.|[^[\]\\])*)\]/sy;
+    syntax.lastIndex = next;
+    const match = syntax.exec(src);
+    if (!match || syntax.lastIndex > posMax) return false;
+
+    // The second bracket can start a real link after bracketed prose.
+    state.pos = next;
+    md.inline.skipToken(state);
+    const adjacentLink = state.pos > next + 1;
+    state.pos = pos;
+    if (adjacentLink) return false;
+    reference = match[1];
+  } else if (!image || src[next] === '(') return false;
+
+  const label = (reference || src.slice(start + 1, end)).trim().replace(/\s+/g, ' ');
+  if (label) throw new Error(`${state.env.source}:${state.sourceLine()}: missing reference [${label}]`);
   return false;
 });
+
+// Use the same plain text Markdown puts in alt attributes. A decorative
+// image can share a link with text or another image that names the link.
+publisher.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
+  const link = tokens[index];
+  let end = index + 1;
+  while (tokens[end].level > link.level) end++;
+  const label = tokens.slice(index + 1, end);
+  if (label.some(token => token.type === 'image') && !renderer.renderInlineAsText(label, options, env).trim()) {
+    throw new Error(`${env.source}:${link.sourceLine}: image-only link requires alt text`);
+  }
+  return renderer.renderToken(tokens, index, options);
+};
 
 function decode(value, fail) {
   try {

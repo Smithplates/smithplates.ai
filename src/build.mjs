@@ -32,7 +32,7 @@ export function build({
 
 // An unpublished checkout gets a separate local index and no catalog.
 export function buildPreview({ pages, assets }, outputRoot) {
-  const links = [...pages.values()].map(page => `- [${page.source}](${page.route})`);
+  const links = [...pages.values()].map(page => `- [${page.source.replaceAll('_', '\\_')}](${page.route})`);
   const home = {
     route: '/', source: 'preview', nav: true,
     markdown: `# Local guide preview\n\n${links.join('\n')}\n\n## Repository files\n\n` +
