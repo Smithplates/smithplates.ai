@@ -3,9 +3,9 @@ import { once } from 'node:events';
 import { readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { after, before, test } from 'node:test';
-import axe from 'axe-core';
 import { chromium } from 'playwright';
 import { createServer } from '../src/server.mjs';
+import { violations } from './axe.mjs';
 
 const root = resolve('dist');
 let server, origin, browser;
@@ -48,15 +48,6 @@ async function open(t, path, width = 1280) {
   assert.equal(await page.getByRole('main').count(), 1);
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
   return page;
-}
-
-async function violations(page) {
-  await page.evaluate(axe.source);
-  return page.evaluate(async () => {
-    const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-    const results = await window.axe.run({ runOnly: { type: 'tag', values: tags } });
-    return results.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)]);
-  });
 }
 
 test('preview contains only static pages, data and browser assets', async () => {
@@ -120,4 +111,18 @@ test('local search returns focus on dismissal and opens a result', async t => {
   await page.keyboard.press('Enter');
   await page.waitForURL(target);
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
+});
+
+test('project guides load local artwork and keyboard-accessible diagram source', async t => {
+  const page = await open(t, '/guides/project/', 320);
+  const image = page.locator('main img[src="/assets/guides/smithplates.png"]');
+  assert.ok(await image.evaluate(node => node.alt && node.complete && node.naturalWidth));
+  await page.goto(origin + '/guides/architecture/');
+  const disclosure = page.locator('main details').filter({ has: page.locator('code.language-mermaid') });
+  const summary = disclosure.locator('summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await disclosure.locator('pre code').first().isVisible());
+  assert.deepEqual(await violations(page), []);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });

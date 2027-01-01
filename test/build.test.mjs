@@ -8,12 +8,7 @@ import { search } from '../assets/search.js';
 import { build } from '../src/build.mjs';
 import { createServer } from '../src/server.mjs';
 import { assets, pages, projectLink } from '../src/site.mjs';
-
-const fixtures = [
-  { route: '/guides/reports/', source: 'test/fixtures/guide.md' },
-  { route: '/blog/reports/', source: 'test/fixtures/post.md' },
-  { route: '/plugins/100/report/1.0.0/', source: 'test/fixtures/plugin/index.md' },
-];
+import { fixtures } from './fixtures/pages.mjs';
 
 function workspace(t) {
   const outputRoot = mkdtempSync(join(tmpdir(), 'smithplates-site-'));
@@ -49,7 +44,14 @@ test('two clean builds produce only listed pages, assets and the same search dat
   const index = JSON.parse(first.get('search-index.json'));
   assert.deepEqual(index.map(page => page.route), [...inventory.keys()].filter(route => route !== '/404.html'));
   for (const { route } of fixtures) assert.ok(!inventory.has(route));
-  assert.equal(search(index, '  SQLite   QUICKSTART ', '/')[0].route, '/get-started/');
+  assert.equal(search(index, '  SQLite   REPOSITORY ', '/')[0].route, '/guides/sqlite/');
+  for (const [query, guide] of [
+    ['SQLite quickstart', 'sqlite'], ['HTTP quickstart', 'http'], ['target matrix', 'support'],
+    ['No files generated', 'troubleshooting'], ['forward migrations', 'sql/migrations'],
+  ]) {
+    assert.equal(search(index, query, '/')[0].route, `/guides/${guide}/`, query);
+  }
+  assert.ok(inventory.get('/get-started/').links.some(link => link.url === projectLink('smithplates:archive')));
   assert.deepEqual(search(index, 'zzzz-no-results'), []);
 });
 

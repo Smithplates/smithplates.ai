@@ -1,0 +1,5 @@
+# Keep reviewed snapshots byte-for-byte identical to their Git blobs.
+sources/smithplates/** -text
+sources/registry/** -text
+content/plugins/** -text
+sources/smithplates.json text eol=lf

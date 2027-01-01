@@ -1,6 +1,6 @@
 # Guides
 
-Start with the [Petstore](/get-started/#run-the-petstore) to follow a request from FastAPI to SQLite. For your own service, [connect an existing Smithy build](smithplates:docs/usage/README.md).
+Start with the [Petstore](/get-started/#run-the-petstore) to follow a request from FastAPI to SQLite. For your own service, [set up a new project](smithplates:docs/usage/getting-started.md) or [connect an existing Smithy build](smithplates:docs/usage/README.md).
 
 ## HTTP
 
@@ -12,6 +12,7 @@ Start with the [Petstore](/get-started/#run-the-petstore) to follow a request fr
 
 - [Create a SQLite repository](smithplates:docs/tutorials/sqlite.md) and exercise it with an in-memory database.
 - [Model tables and keys](smithplates:docs/usage/sql-plugin.md) for SQLite or PostgreSQL.
+- [Review and apply a forward migration](smithplates:docs/usage/sql/migrations.md#forward-migrations) to a database that already contains data.
 - [Generate Jakarta Persistence entities](smithplates:docs/usage/java-jpa.md) for Java.
 - [Connect HTTP routes to database operations](smithplates:docs/usage/integration.md).
 
@@ -19,4 +20,4 @@ Start with the [Petstore](/get-started/#run-the-petstore) to follow a request fr
 
 Keep service implementations and custom queries outside the output directory. [Regenerate into a clean directory](smithplates:docs/usage/regeneration.md) so stale files cannot mask a missing output.
 
-[Troubleshoot a build](smithplates:docs/usage/troubleshooting.md) or [contribute to Smithplates](smithplates:CONTRIBUTING.md).
+[Troubleshoot a build](smithplates:docs/usage/troubleshooting.md), [customize templates](smithplates:docs/usage/custom-templates.md) or [contribute to Smithplates](smithplates:CONTRIBUTING.md).

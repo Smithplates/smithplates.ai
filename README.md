@@ -36,7 +36,7 @@ After installing dependencies and Chromium, the build and checks run offline. Th
 
 ## Content and routes
 
-`src/site.mjs` explicitly lists pages and assets. Adding a file alone never publishes it. Use one `#` heading per page. It supplies the title. Internal page links include a trailing slash, for example `[Guides](/guides/)`. Raw HTML is escaped.
+`src/site.mjs` combines site pages and assets with the pinned guide inventory. Use one `#` heading per page. It supplies the title. Internal page links include a trailing slash, for example `[Guides](/guides/)`. Site Markdown escapes raw HTML. See [layouts and keyboard checks](docs/layout.md).
 
 | Input | Destination |
 | --- | --- |
@@ -52,10 +52,6 @@ The [plugin catalog](docs/catalog.md) reads the reviewed `sources/registry/` sna
 
 ## Update a project revision
 
-Site Markdown uses links such as `[HTTP quickstart](smithplates:docs/tutorials/http.md)`. The build expands `smithplates:` using `sources/smithplates.json` without fetching GitHub.
+Follow [Refresh the project guides](docs/guides.md) to import a reviewed Smithplates commit, verify provider versions or roll back. Make changes to imported guides in their source repositories.
 
-1. Choose a reviewed public Smithplates commit. Replace `commit` with its full 40-character SHA.
-2. Check linked files, fragments, commands and expected output at that revision. The offline checker only verifies local destinations.
-3. Update affected Markdown with the pin, run the checks above and inspect the rendered links.
-
-To roll back, restore the pin and affected content together from the last reviewed revision and rebuild.
+Site Markdown uses links such as `[HTTP quickstart](smithplates:docs/tutorials/http.md)`. The build resolves `smithplates:` from `sources/smithplates.json` to a local guide or pinned GitHub URL. `smithplates:archive` downloads the same source revision.
