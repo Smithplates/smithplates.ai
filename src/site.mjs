@@ -24,4 +24,6 @@ export const pages = [
 export const assets = [
   { route: '/assets/site.css', source: 'assets/site.css' },
   { route: '/assets/search.js', source: 'assets/search.js' },
+  { route: '/assets/catalog.css', source: 'assets/catalog.css' },
+  { route: '/assets/catalog.js', source: 'assets/catalog.js' },
 ];

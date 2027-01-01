@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
+import { addCatalog } from './catalog.mjs';
 import { checkLinks, inspectPage } from './check.mjs';
 import { renderMarkdown } from './markdown.mjs';
 import { assets as siteAssets, pages as sitePages } from './site.mjs';
@@ -9,7 +10,7 @@ const root = resolve(import.meta.dirname, '..');
 const pageRoute = /^\/(?:[A-Za-z0-9_][A-Za-z0-9_.-]*\/)*$|^\/404\.html$/;
 const assetRoute = /^(?:\/[A-Za-z0-9_][A-Za-z0-9_.-]*)+\.(?:css|js|png|jpe?g|gif|webp)$/;
 
-export function build({ pages = sitePages, assets = siteAssets, outputRoot = root } = {}) {
+export function build({ pages = sitePages, assets = siteAssets, outputRoot = root, catalog } = {}) {
   const inventory = new Map();
   const files = new Map();
   const claimed = new Map();
@@ -32,6 +33,7 @@ export function build({ pages = sitePages, assets = siteAssets, outputRoot = roo
     inventory.set(page.route, { ...page, ...renderMarkdown(markdown, page) });
   }
 
+  if (inventory.has('/plugins/')) addCatalog(inventory, catalog);
   const entries = [...inventory.values()];
   const navigation = entries.filter(page => page.nav);
   for (const page of entries) {
