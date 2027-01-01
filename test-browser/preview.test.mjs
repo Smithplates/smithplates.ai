@@ -3,9 +3,9 @@ import { once } from 'node:events';
 import { readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { after, before, test } from 'node:test';
-import axe from 'axe-core';
 import { chromium } from 'playwright';
 import { createServer } from '../src/server.mjs';
+import { violations } from './axe.mjs';
 
 const root = resolve('dist');
 let server, origin, browser;
@@ -48,15 +48,6 @@ async function open(t, path, width = 1280) {
   assert.equal(await page.getByRole('main').count(), 1);
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
   return page;
-}
-
-async function violations(page) {
-  await page.evaluate(axe.source);
-  return page.evaluate(async () => {
-    const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-    const results = await window.axe.run({ runOnly: { type: 'tag', values: tags } });
-    return results.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)]);
-  });
 }
 
 test('preview contains only static pages, data and browser assets', async () => {

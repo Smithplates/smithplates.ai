@@ -12,7 +12,7 @@ export function projectLink(url) {
 }
 
 export const pages = [
-  { route: '/', source: 'content/index.md' },
+  { route: '/', source: 'content/index.md', layout: 'home' },
   { route: '/get-started/', source: 'content/get-started.md', nav: true },
   { route: '/guides/', source: 'content/guides.md', nav: true },
   { route: '/reference/', source: 'content/reference.md', nav: true },
@@ -26,4 +26,7 @@ export const assets = [
   { route: '/assets/search.js', source: 'assets/search.js' },
   { route: '/assets/catalog.css', source: 'assets/catalog.css' },
   { route: '/assets/catalog.js', source: 'assets/catalog.js' },
+  { route: '/assets/layout.js', source: 'assets/layout.js' },
+  { route: '/assets/plate.png', source: 'assets/plate.png' },
+  { route: '/assets/smithplates.webp', source: 'assets/smithplates.webp' },
 ];

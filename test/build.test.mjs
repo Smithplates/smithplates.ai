@@ -8,12 +8,7 @@ import { search } from '../assets/search.js';
 import { build } from '../src/build.mjs';
 import { createServer } from '../src/server.mjs';
 import { assets, pages, projectLink } from '../src/site.mjs';
-
-const fixtures = [
-  { route: '/guides/reports/', source: 'test/fixtures/guide.md' },
-  { route: '/blog/reports/', source: 'test/fixtures/post.md' },
-  { route: '/plugins/100/report/1.0.0/', source: 'test/fixtures/plugin/index.md' },
-];
+import { fixtures } from './fixtures/pages.mjs';
 
 function workspace(t) {
   const outputRoot = mkdtempSync(join(tmpdir(), 'smithplates-site-'));
