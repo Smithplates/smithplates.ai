@@ -1,258 +1,258 @@
 {
   "repository": "Smithplates/Smithplates",
-  "commit": "ae20f5139c96a76239fffdbd94201c8082fa7d23",
-  "source": "https://github.com/Smithplates/Smithplates/tree/ae20f5139c96a76239fffdbd94201c8082fa7d23",
+  "commit": "a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1",
+  "source": "https://github.com/Smithplates/Smithplates/tree/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1",
   "files": [
     {
       "path": "README.md",
       "route": "/guides/project/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/README.md",
       "sha256": "43cac03285406a72df828d2ecf8c671c27f5758c24e90a68b45929a3f5a3e7d6"
     },
     {
       "path": "docs/README.md",
       "route": "/guides/overview/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/README.md",
       "sha256": "167d878b52da33d109a5676cfacbecd96ea8228ad49767699fa0c2331ebe5f3c"
     },
     {
       "path": "docs/contributing/architecture.md",
       "route": "/guides/architecture/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/contributing/architecture.md",
-      "sha256": "3373e92681bc6243b713f89f7364a1a45230156128615859ef87124bd32408f8"
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/contributing/architecture.md",
+      "sha256": "16c8c3a025917e7773c9a52befd198ad8869aa09175aed6a8051003488816504"
     },
     {
       "path": "docs/usage/README.md",
       "route": "/guides/existing-project/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/README.md",
       "sha256": "7be10ff8fbdaed9cdc4773793aec014034037c7e9d2a31c56415888e0c5ade63"
     },
     {
       "path": "docs/tutorials/http.md",
       "route": "/guides/http/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/tutorials/http.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/tutorials/http.md",
       "sha256": "5bb6cc19dba7032d9c5ca3bfb97ecdd35f4dc0156d034208c75eee76e44478a1"
     },
     {
       "path": "docs/tutorials/sqlite.md",
       "route": "/guides/sqlite/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/tutorials/sqlite.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/tutorials/sqlite.md",
       "sha256": "33acdeffc14d4d9ef4fccde2490aa74b38b898802fa79e240dd9cc175231f438"
     },
     {
       "path": "docs/usage/configuration.md",
       "route": "/guides/configuration/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/configuration.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/configuration.md",
       "sha256": "13a4cb086a72afc721f2282c9b03d374097c3595167638eef82e4c8201c416c0"
     },
     {
       "path": "docs/usage/custom-templates.md",
       "route": "/guides/custom-templates/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/custom-templates.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/custom-templates.md",
       "sha256": "c119adcc4dae77be3c172860938db5aebb958d1ac794b51c935b4c36a0903694"
     },
     {
       "path": "docs/usage/getting-started.md",
       "route": "/guides/getting-started/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/getting-started.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/getting-started.md",
       "sha256": "a46466971e27da19073a08cad17d010bf74da3f749886ddffa72bbb25dfcd2b6"
     },
     {
       "path": "docs/usage/http-plugin.md",
       "route": "/guides/http-plugin/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/http-plugin.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/http-plugin.md",
       "sha256": "1a532ef13b53a80195cd4c4d85067e1fc49a54853f181a316ad736fc63988fb5"
     },
     {
       "path": "docs/usage/http/authentication.md",
       "route": "/guides/http/authentication/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/http/authentication.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/http/authentication.md",
       "sha256": "a1677a109349b41a9f709bc93912d9a1bc4c3e7420bc4506d821c3ef053e7c1a"
     },
     {
       "path": "docs/usage/http/payloads.md",
       "route": "/guides/http/payloads/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/http/payloads.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/http/payloads.md",
       "sha256": "590daec8523e29d7339f0123a1e62accef9b7fcea5a1c47df70d8858630787ef"
     },
     {
       "path": "docs/usage/http/websockets.md",
       "route": "/guides/http/websockets/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/http/websockets.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/http/websockets.md",
       "sha256": "40d4347a807e2e5f211a89e7890b486f43b8cd69b9606966ca4a896ac33731fa"
     },
     {
       "path": "docs/usage/integration.md",
       "route": "/guides/integration/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/integration.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/integration.md",
       "sha256": "77819687ce54277aa15070fdd0d093de4c389aaa4da2bc454f4b30e39ee1884e"
     },
     {
       "path": "docs/usage/java-jpa.md",
       "route": "/guides/java-jpa/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/java-jpa.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/java-jpa.md",
       "sha256": "59e0a8a00390c4c543d467bdf59108fb1c912a14f06d376d2a33f686a1c410f6"
     },
     {
       "path": "docs/usage/openapi.md",
       "route": "/guides/openapi/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/openapi.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/openapi.md",
       "sha256": "de763582d6cacfd3cd7a400e8e93d6ff8907473291a4145b6278b1d3d950a897"
     },
     {
       "path": "docs/usage/python-client-bindings.md",
       "route": "/guides/python-client-bindings/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/python-client-bindings.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/python-client-bindings.md",
       "sha256": "ab5ce5951969b8458b3c6ddfc39e26c8660d552c64b65175921ed73797670db9"
     },
     {
       "path": "docs/usage/python-fastapi-routing.md",
       "route": "/guides/python-fastapi-routing/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/python-fastapi-routing.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/python-fastapi-routing.md",
       "sha256": "b64eb090d4f14b5401c56fa709234c956b69d505d0b3f86f410f1cbededc996d"
     },
     {
       "path": "docs/usage/python-model-policies.md",
       "route": "/guides/python-model-policies/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/python-model-policies.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/python-model-policies.md",
       "sha256": "7991af833e179c1144bec4cf8ee82ae915d5df929c40d592a44379133547ae99"
     },
     {
       "path": "docs/usage/python-opentelemetry.md",
       "route": "/guides/python-opentelemetry/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/python-opentelemetry.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/python-opentelemetry.md",
       "sha256": "61741bc0854b3946ca3285be045ae3885af8857e25affe7b4ec87f663910e602"
     },
     {
       "path": "docs/usage/regeneration.md",
       "route": "/guides/regeneration/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/regeneration.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/regeneration.md",
       "sha256": "b6eee58f92b3fcc62dccb0a2aa71097226411baa4ce15e6ecd65d1cb036f0256"
     },
     {
       "path": "docs/usage/rust-custom-templates.md",
       "route": "/guides/rust-custom-templates/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/rust-custom-templates.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/rust-custom-templates.md",
       "sha256": "d2a710ef9dac0345ee8cf1967679525b16e5113b42823fdd2797823319ef7cb1"
     },
     {
       "path": "docs/usage/rust-embedding.md",
       "route": "/guides/rust-embedding/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/rust-embedding.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/rust-embedding.md",
       "sha256": "484e905026ace044f94867bf51621bd3bde63c0cffac7093f0c3c63b506586c9"
     },
     {
       "path": "docs/usage/rust-http-client.md",
       "route": "/guides/rust-http-client/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/rust-http-client.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/rust-http-client.md",
       "sha256": "0b92746b0bb04610d373060eab2952db351e5a9418f87081db85e088ac11a4be"
     },
     {
       "path": "docs/usage/rust-inspect.md",
       "route": "/guides/rust-inspect/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/rust-inspect.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/rust-inspect.md",
       "sha256": "6e54e6b8b6751c5e1f5d8003f3bc467e3dff1dfd2aa4c399e1bb00619c310f8c"
     },
     {
       "path": "docs/usage/rust-install.md",
       "route": "/guides/rust-install/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/rust-install.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/rust-install.md",
       "sha256": "a015dd6f2561b5e067bf891c74533bb7150b5f68496e93b5b31cb26324cd5114"
     },
     {
       "path": "docs/usage/rust-migration.md",
       "route": "/guides/rust-migration/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/rust-migration.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/rust-migration.md",
       "sha256": "ad84d7fdd3fd89487ed391907b3e5cc525f0b9ccc7361d4c01c0eb304115574e"
     },
     {
       "path": "docs/usage/rust-run.md",
       "route": "/guides/rust-run/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/rust-run.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/rust-run.md",
       "sha256": "c975691720c35f45eeaa788a3b2330a73ae17c21f21130610f5b62dc3ff4ecf5"
     },
     {
       "path": "docs/usage/sql-plugin.md",
       "route": "/guides/sql-plugin/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/sql-plugin.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/sql-plugin.md",
       "sha256": "e2b2196ef39a544eaf26deadc3a3cc3745a92628b93174fa55a5dbcd2ee7c521"
     },
     {
       "path": "docs/usage/sql/migrations.md",
       "route": "/guides/sql/migrations/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/sql/migrations.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/sql/migrations.md",
       "sha256": "1a9c606c67913c27375297221636d085898d508c13a8cc1d51a11d0d3c1c6301"
     },
     {
       "path": "docs/usage/sql/repositories.md",
       "route": "/guides/sql/repositories/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/sql/repositories.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/sql/repositories.md",
       "sha256": "9aecbffd5558105838e6f52306798ae54c9f86c65d84ad8bfbc87f9570ef8a76"
     },
     {
       "path": "docs/usage/support.md",
       "route": "/guides/support/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/support.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/support.md",
       "sha256": "d95d3e12c194f54188a301d9eee5bf23346bc72c9c9cb56085386f4aa745d8b1"
     },
     {
       "path": "docs/usage/template-reference.md",
       "route": "/guides/template-reference/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/template-reference.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/template-reference.md",
       "sha256": "b476415fddbc35b57adc81f80894406282fbe63874964915e9dacc3b56ee76d1"
     },
     {
       "path": "docs/usage/troubleshooting.md",
       "route": "/guides/troubleshooting/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/troubleshooting.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/troubleshooting.md",
       "sha256": "6fbf0689fbfe4338be98d791a5141246726b86c7072484e52e06b0ded5b32e7a"
     },
     {
       "path": "docs/usage/typescript.md",
       "route": "/guides/typescript/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/usage/typescript.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/usage/typescript.md",
       "sha256": "0a4aa580f75ca6ba8e6721760fa31a87018d93da71913bbf0624af72b3b1c265"
     },
     {
       "path": "example/README.md",
       "route": "/guides/examples/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/example/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/example/README.md",
       "sha256": "c04204b05d4da8f19cf981fd0d3b7a3e4b291af967bbf249f421d6939d6d52d0"
     },
     {
       "path": "example/openapi-reference-python/README.md",
       "route": "/guides/examples/openapi-reference-python/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/example/openapi-reference-python/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/example/openapi-reference-python/README.md",
       "sha256": "97cd2aea974290388ca63574d4df07eae1bc2f4758613ea2027bdf7e31c7cd85"
     },
     {
       "path": "example/petstore-smithy-spec/README.md",
       "route": "/guides/examples/petstore-smithy-spec/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/example/petstore-smithy-spec/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/example/petstore-smithy-spec/README.md",
       "sha256": "e9698976de3db783f87e778882dd2278400938423cadcf86b0a14eec9f30c04f"
     },
     {
       "path": "example/python/README.md",
       "route": "/guides/examples/python/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/example/python/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/example/python/README.md",
       "sha256": "04bb1970736c44e550b3fad1a2b7df9118180c5ab05c29fa175acf3f7d4fbe5c"
     },
     {
       "path": "example/python-otel/README.md",
       "route": "/guides/examples/python-otel/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/example/python-otel/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/example/python-otel/README.md",
       "sha256": "ec20466eb78d00d3aed68739cd2012dd1180c27a048535a336b96f15aab78b2d"
     },
     {
       "path": "example/typescript/README.md",
       "route": "/guides/examples/typescript/",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/example/typescript/README.md",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/example/typescript/README.md",
       "sha256": "c97d0f50c35aa41a704bf9d2bc4142f60af29275abc9798fda326b2f88d990b7"
     },
     {
       "path": "docs/art/smithplates.png",
       "route": "/assets/guides/smithplates.png",
-      "url": "https://github.com/Smithplates/Smithplates/blob/ae20f5139c96a76239fffdbd94201c8082fa7d23/docs/art/smithplates.png",
+      "url": "https://github.com/Smithplates/Smithplates/blob/a103a2db2d17c0633bc6594bdd1cdfeb8ef68ac1/docs/art/smithplates.png",
       "sha256": "12c28e71da30972a93e71ad6a59d72e1a5b3805d2f88fc9537a097e8cc4b8133"
     }
   ],
