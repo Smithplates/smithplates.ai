@@ -77,6 +77,16 @@ test('filter registered releases by keyboard and read the same entries without s
   await query.fill('report 1.10.0');
   assert.equal(await status.innerText(), '1 release');
   assert.ok(await page.getByText('tool-bravo', { exact: true }).isVisible());
+
+  await query.fill('1.10.0');
+  await target.selectOption(linux);
+  await page.goto(origin + '/guides/');
+  await page.goBack();
+  await status.filter({ hasText: /^1 release$/ }).waitFor();
+  assert.equal(await query.inputValue(), '1.10.0');
+  assert.equal(await target.inputValue(), linux);
+  assert.equal(await page.locator('[data-release]:visible').getAttribute('id'), 'release-202');
+  assert.equal(await page.locator('[data-plugin]:visible').getAttribute('data-plugin'), 'report');
   assert.deepEqual(errors, []);
 
   const plain = await browser.newPage({ javaScriptEnabled: false });
