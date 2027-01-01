@@ -31,8 +31,8 @@ content/plugins/<repositoryId>/<plugin>/<manifest-version>/
 - The current target must still lack that destination, even if another PR
   landed identical bytes. Unrelated merges can advance the target.
 - The reviewed catalog supplies the file list. A missing or withdrawn release
-  blocks the import. A changed release ID, status or advisory requires a
-  branch update and fresh review.
+  blocks the import. A repository move or a changed release ID, status or
+  advisory requires a branch update and fresh review.
 
 The existing tests, clean builds and browser checks then run on the exact
 head. The build validates metadata and file contents against the pin.

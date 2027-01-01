@@ -66,7 +66,8 @@ function releaseFor(entries, destination) {
   if (!row) throw new Error('Missing release; refresh the catalog in a separate pull request');
   const pkg = read(`packages/${row.repository.toLowerCase()}`);
   const release = pkg.releases.find(r => r.manifest.version === version);
-  if (pkg.repositoryId !== row.repositoryId || !release || release.status !== row.status ||
+  if (pkg.repository !== row.repository || pkg.repositoryId !== row.repositoryId ||
+      !release || release.status !== row.status ||
       !['active', 'deprecated'].includes(release.status)) {
     throw new Error('Withdrawn or inconsistent release in the catalog');
   }
@@ -75,7 +76,7 @@ function releaseFor(entries, destination) {
       !files?.some(file => file.path === 'index.md')) {
     throw new Error('Missing approved plugin documentation');
   }
-  return { release, files };
+  return { repository: pkg.repository, release, files };
 }
 
 function checkDestination(entries, destination) {
@@ -115,10 +116,10 @@ function checkChanges(base, head) {
   checkDestination(before, destination);
   const current = base === fork ? before : tree(base);
   if (current !== before) checkDestination(current, destination);
-  const { release, files } = releaseFor(current, destination);
+  const { repository, release, files } = releaseFor(current, destination);
   if (current.get('sources/registry') !== before.get('sources/registry')) {
-    const previous = releaseFor(before, destination).release;
-    if (previous.releaseId !== release.releaseId || previous.status !== release.status ||
+    const { repository: original, release: previous } = releaseFor(before, destination);
+    if (original !== repository || previous.releaseId !== release.releaseId || previous.status !== release.status ||
         previous.advisory !== release.advisory) {
       throw new Error('Release identity, status or advisory changed; update the branch and review again');
     }

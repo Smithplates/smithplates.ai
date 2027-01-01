@@ -197,6 +197,11 @@ test('new imports require a current eligible release and re-review after advisor
   check(commit({ [index]: '{"releases":[]}' }, fork), head, /Missing release/);
   check(commit(catalog(t, 'withdrawn'), fork), head, /Withdrawn/);
   check(commit(catalog(t, 'active', 'New warning'), fork), head, /advisory changed/);
+  const moved = {
+    ...site, [tools]: null, [index]: site[index].replaceAll('Example/Tools', 'New/Tools'),
+    [tools.replace('/example/', '/new/')]: site[tools].replaceAll('Example/Tools', 'New/Tools'),
+  };
+  check(commit(moved, fork), head, /identity/);
   const updated = catalog(t, 'deprecated');
   const main = commit(updated, fork);
   check(main, head, /status or advisory changed/);
