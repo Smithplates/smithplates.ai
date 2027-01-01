@@ -12,6 +12,7 @@ Start with the [Petstore](/get-started/#run-the-petstore) to follow a request fr
 
 - [Create a SQLite repository](smithplates:docs/tutorials/sqlite.md) and exercise it with an in-memory database.
 - [Model tables and keys](smithplates:docs/usage/sql-plugin.md) for SQLite or PostgreSQL.
+- [Review and apply a forward migration](smithplates:docs/usage/sql/migrations.md#forward-migrations) to a database that already contains data.
 - [Generate Jakarta Persistence entities](smithplates:docs/usage/java-jpa.md) for Java.
 - [Connect HTTP routes to database operations](smithplates:docs/usage/integration.md).
 

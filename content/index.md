@@ -12,7 +12,7 @@ Smithplates generates HTTP clients, server routes and database code. You write t
 
 ## A health check, file by file
 
-Define `GET /health` once in [Smithy](https://smithy.io/). Smithplates generates a FastAPI route, a Pydantic response model and an HTTPX client. Compare these three excerpts.
+[Smithy](https://smithy.io/) is an interface definition language. Describe `GET /health` once and Smithplates generates a FastAPI route, a Pydantic response model and an HTTPX client. Compare these three excerpts.
 
 ### Your Smithy model
 
@@ -75,6 +75,6 @@ The generated route calls your `health_check` method. You decide what counts as 
 
 ## Why Smithplates?
 
-Can AI write a deterministic code generator? The idea is to test one generator and reuse it each time an API changes.
+What if an AI assistant proposed a small change to your model and you could review it before generating the code? Smithplates lets you share a tested generator across projects. You can run it without AI.
 
 [Read the project vision](smithplates:README.md#why-i-built-this) or [see the contributor guide](smithplates:CONTRIBUTING.md).

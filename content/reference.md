@@ -15,6 +15,8 @@ Use language keys such as `python` or `typescript` at the top of [`settings.json
 
 For TypeScript REST requests with modeled authentication, set `httpLibrary` to `fetch`. For Python traces and metrics, configure the OpenTelemetry providers in your application.
 
+Updating a database? Check the [migration history and baseline](smithplates:docs/usage/sql/migrations.md#forward-migrations) before applying new SQL.
+
 ## CLI and templates
 
 [Run the CLI](smithplates:docs/usage/rust-run.md) with Java Smithy or a projected JSON model. To customize output, [inspect the template inputs](smithplates:docs/usage/rust-inspect.md) and check the [template syntax](smithplates:docs/usage/rust-custom-templates.md).

@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import axe from 'axe-core';
 import { chromium } from 'playwright';
 import { build } from '../src/build.mjs';
 import { readCatalog } from '../src/registry.mjs';
 import { createServer } from '../src/server.mjs';
 import { fixture, linux, mac, workspace } from '../test/fixtures/catalog.mjs';
+import { violations } from './axe.mjs';
 
 test('filter registered releases by keyboard and read the same entries without scripts', async t => {
   const outputRoot = workspace(t);
@@ -40,15 +40,9 @@ test('filter registered releases by keyboard and read the same entries without s
   const status = filters.getByRole('status');
   await filters.waitFor();
   assert.equal(await status.innerText(), '4 releases');
-  await page.evaluate(axe.source);
   for (const width of [1280, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    const violations = await page.evaluate(async () => {
-      const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-      const results = await window.axe.run({ runOnly: { type: 'tag', values: tags } });
-      return results.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)]);
-    });
-    assert.deepEqual(violations, []);
+    assert.deepEqual(await violations(page), []);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 
