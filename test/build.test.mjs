@@ -47,21 +47,22 @@ test('two clean builds produce only listed pages, assets and the same search dat
   const index = JSON.parse(first.get('search-index.json'));
   const indexed = [...inventory.values()].filter(page => page.route !== '/404.html' && page.searchable !== false);
   assert.deepEqual(index.map(page => page.route), indexed.map(page => page.route));
-  for (const { route } of fixtures) assert.ok(!inventory.has(route));
-  assert.equal(search(index, '  SQLite   REPOSITORY ', '/')[0].route, '/guides/sqlite/');
+  for (const { source } of fixtures) assert.ok(![...inventory.values()].some(page => page.source === source));
+  const project = index.filter(page => !page.route.startsWith('/plugins/'));
+  assert.equal(search(project, '  SQLite   REPOSITORY ', '/')[0].route, '/guides/sqlite/');
   for (const [query, guide] of [
     ['SQLite quickstart', 'sqlite'], ['HTTP quickstart', 'http'], ['target matrix', 'support'],
     ['No files generated', 'troubleshooting'], ['forward migrations', 'sql/migrations'],
   ]) {
-    assert.equal(search(index, query, '/')[0].route, `/guides/${guide}/`, query);
+    assert.equal(search(project, query, '/')[0].route, `/guides/${guide}/`, query);
   }
   assert.ok(inventory.get('/get-started/').links.some(link => link.url === projectLink('smithplates:archive')));
-  assert.deepEqual(search(index, 'zzzz-no-results'), []);
+  assert.deepEqual(search(project, 'zzzz-no-results'), []);
 });
 
 test('guide, article and versioned plugin resolve directly and through local search', async t => {
   const { outputRoot, dist } = workspace(t);
-  const inventory = build({ outputRoot, pages: [...pages, ...fixtures] });
+  const inventory = build({ outputRoot, pages: [...pages, ...fixtures], pluginRoot: workspace(t).outputRoot });
   const server = createServer(dist);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');

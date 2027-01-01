@@ -3,7 +3,8 @@
 The site hosts a plugin's Markdown and images after registry approval and a
 separate site review. The [catalog](catalog.md) links each release to its
 accepted guide. Until then, it shows the package's external HTTPS
-`documentation` link or “Documentation unavailable”.
+`documentation` link or “Documentation unavailable”. Hosted guides keep
+the external link with the publisher credits.
 
 ## Prepare and preview a guide
 
@@ -63,8 +64,8 @@ Registration checks the manifest and combined release limits separately.
 
 ## Review a site snapshot
 
-Refresh the [registry pin](catalog.md#refresh-a-pin) separately, before
-accepting a guide. Each proposal adds one directory:
+Refresh the [registry pin](catalog.md#refresh-a-pin) separately. Follow the
+[PR review checks](review.md) before accepting a guide. Each proposal adds one directory:
 
 ```text
 content/plugins/<repositoryId>/<plugin>/<version>/
@@ -102,7 +103,8 @@ version's overview otherwise.
 
 - Share `/plugins/<repositoryId>/<plugin>/<version>/` or the **Permanent
   link** on a nested page. A transfer keeps that numeric repository ID.
-  Source and release links use the current repository name.
+  Source and release links use the current repository name. The registry's
+  alias history identifies intermediate names after multiple transfers.
 - `/plugins/<repositoryId>/<plugin>/latest/` serves the highest active
   **hosted** version's overview, comparing the three version components
   numerically. Its links use the versioned paths. With no active hosted

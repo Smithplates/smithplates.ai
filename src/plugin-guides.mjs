@@ -12,13 +12,21 @@ function sourceUrl(guide, path, directory = false) {
 }
 
 // Keep a publisher's GitHub file links at this release even after a transfer.
-function publisherSource(guide, url) {
+function publisherSource(guide, url, aliases = {}) {
   const match = /^\/([^/]+\/[^/]+)\/(blob|tree)\/([^/]+)(\/.*)?$/.exec(url.pathname);
   if (url.host !== 'github.com' || !match) return;
   const [, name, type, ref, path = ''] = match;
   const { pkg, expected } = guide;
-  if (![pkg.repository, expected.repository].some(repo => repo.toLowerCase() === name.toLowerCase())) return;
-  if (!['main', 'master', 'HEAD', expected.sourceCommit, encodeURIComponent(expected.tag)].includes(ref)) return;
+  const key = name.toLowerCase();
+  if (key !== pkg.repository.toLowerCase() && key !== expected.repository.toLowerCase() &&
+      aliases[key] !== pkg.repositoryId) return;
+  let revision;
+  try {
+    revision = decodeURIComponent(ref);
+  } catch {
+    return;
+  }
+  if (!['main', 'master', 'HEAD', expected.sourceCommit, expected.tag].includes(revision)) return;
   return `https://github.com/${pkg.repository}/${type}/${expected.sourceCommit}${path}${url.search}${url.hash}`;
 }
 
@@ -57,6 +65,7 @@ function present(group, guide, latest, alias, relative, page) {
   const label = `${plugin} ${version} · ${pkg.repository}`;
   const state = statuses[status];
   const warning = status === 'withdrawn' ? ' — Do not install this release.' : '';
+  const external = release.manifest.documentation;
   const latestLink = latest
     ? `<a href="${alias}">Latest active guide: ${latest.expected.version}</a>`
     : 'No latest guide: no documented version is active.';
@@ -66,6 +75,7 @@ function present(group, guide, latest, alias, relative, page) {
     ${versions(group, guide, relative)}
     ${contents(guide, relative)}`;
   const credit = `<p class="byline">Documentation by ${authors.map(escape).join(', ')} · License: ${escape(license)}<br>
+    ${external ? `<a href="${escape(external)}">Publisher documentation (external)</a><br>` : ''}
     <a href="${page.route}">Permanent link</a> ·
     <a href="${github}/releases/tag/${encodeURIComponent(tag)}">Release ${escape(tag)}</a> ·
     <a href="${registry}/commit/${registryCommit}">Registry approval</a><br>
@@ -90,7 +100,7 @@ export function loadPluginGuides(catalog, root) {
     const rendered = renderPluginDocs({
       ...guide,
       outside: (path, directory, suffix) => sourceUrl(guide, path, directory) + suffix,
-      external: url => publisherSource(guide, url),
+      external: url => publisherSource(guide, url, catalog.aliases),
     });
     assets.push(...rendered.assets);
     if (!groups.has(alias)) groups.set(alias, []);

@@ -88,6 +88,8 @@ def replay(main: str, work: Path, current: dict[str, bytes], check: bool) -> dic
                 raise ValueError(f"missing registry snapshot at {revision}")
             paths = ["plugin_db/search-index.json"]
             paths.extend(f"plugin_db/packages/{key}.json" for key in packages)
+            if (before / "history/aliases.json").is_file():
+                paths.append("history/aliases.json")
             files = {path: (before / path).read_bytes() for path in paths}
             files["metadata.json"] = indexes.encode(
                 {"registryCommit": revision, "approvals": approvals}

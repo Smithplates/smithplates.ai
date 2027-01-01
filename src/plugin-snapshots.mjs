@@ -1,7 +1,9 @@
 import { lstatSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { checkFiles, claimPath, component, directory, guidePath, readDocs, requireGuide, text } from './plugin-files.mjs';
+import {
+  checkFiles, checkOutputPaths, claimPath, component, directory, guidePath, readDocs, requireGuide, text,
+} from './plugin-files.mjs';
 import { pluginMetadata, pluginRoute } from './registry.mjs';
 
 const pluginRoot = resolve(import.meta.dirname, '../content/plugins');
@@ -96,6 +98,7 @@ export function readPluginSnapshots(catalog, root = pluginRoot) {
         requireGuide(isDeepStrictEqual(directory(path), ['docs', 'metadata.json']), path,
           'expected only docs/ and metadata.json');
         checkMetadata(join(path, 'metadata.json'), guide.expected);
+        checkOutputPaths(guide.expected.files, guide.docsDir);
         const files = readDocs(join(path, 'docs'), guide.docsDir, guide.expected.files);
         snapshots.push({ ...guide, files });
       }

@@ -64,3 +64,9 @@ node scripts/check-plugin-changes.mjs "$(git rev-parse HEAD)" "$PR_HEAD"
    If either moved, update the branch as needed, run all required checks
    again and renew review. An earlier passing status cannot establish current
    eligibility. Merge only after these checks; CI does not deploy.
+
+To update an eligible open import, merge current `main` into the branch.
+Keep the exact approved files. Obtain a fresh review and finish the PR
+manually. The registry writer only recovers single-parent branches.
+Retire the branch after the PR merges. See the
+[registry recovery steps](https://github.com/Smithplates/rusty-smithy-plugin-registry/blob/main/docs/site-guides.md#update-an-open-review).

@@ -9,7 +9,7 @@ export function requireGuide(condition, source, reason) {
 
 export function component(name) {
   return typeof name === 'string' && /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$/.test(name) &&
-    !name.endsWith('.') && !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(name);
+    !name.endsWith('.') && !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name);
 }
 
 export function guidePath(value, source, directory = false) {
@@ -42,7 +42,7 @@ export function claimPath(names, path, source, directory = false) {
 }
 
 export function checkFiles(files, docsDir, budget) {
-  const inputs = new Map(), outputs = new Map();
+  const inputs = new Map();
   requireGuide(Array.isArray(files), docsDir, 'expected a file list');
   let last = '';
   for (const file of files) {
@@ -51,15 +51,22 @@ export function checkFiles(files, docsDir, budget) {
     requireGuide(path > last, source, 'expected strictly sorted file paths');
     last = path;
     claimPath(inputs, path, source);
-    const markdown = path.endsWith('.md');
-    const output = markdown ? pagePath(path) + 'index.html' : path;
-    requireGuide(output.split('/').every(component), source, 'invalid output path');
-    claimPath(outputs, output, source);
     requireGuide(Object.keys(file).length === 3 && typeof file.sha256 === 'string' &&
       /^[a-f0-9]{64}$/.test(file.sha256), source, 'invalid file evidence');
     checkSize(path, file.size, source, budget);
   }
   requireGuide(files.some(file => file.path === 'index.md'), docsDir, 'missing index.md');
+}
+
+// Only hosted guides and local previews need a portable rendered tree.
+export function checkOutputPaths(files, docsDir) {
+  const outputs = new Map();
+  for (const { path } of files) {
+    const source = `${docsDir}/${path}:1`;
+    const output = path.endsWith('.md') ? pagePath(path) + 'index.html' : path;
+    requireGuide(output.split('/').every(component), source, 'invalid output path');
+    claimPath(outputs, output, source);
+  }
 }
 
 function checkSize(path, size, source, budget) {
@@ -212,6 +219,7 @@ export function readDocs(root, docsDir, evidence) {
       return { path, size, sha256 };
     });
     checkFiles(records, docsDir, { count: 0, bytes: 0 });
+    checkOutputPaths(records, docsDir);
   }
   return files;
 }

@@ -76,6 +76,32 @@ test('absent site review leaves the external fallback and selects the highest ho
   assert.ok(links.some(link => link.url === 'https://example.org/tools?one=1&two=2'));
 });
 
+test('keep publisher documentation and pin old repository names and encoded tag links after transfers', t => {
+  const options = guideFixture(t, files => {
+    files['index.md'] += `
+[Source](https://github.com/Middle/Tools/blob/v1.10.0+build.1/file.md)
+[Other](https://github.com/Middle/Tools/tree/v1.10.0%2bbuild.1/src)
+[Unrelated](https://github.com/Other/Old/blob/main/file.md)
+`;
+  });
+  const { catalog } = options;
+  const pkg = catalog.packages[0];
+  pkg.repository = 'Final/Project';
+  catalog.aliases = { 'example/tools': 100, 'middle/tools': 100, 'other/old': 101 };
+  const [newer, older] = pkg.releases;
+  newer.tag = 'v1.10.0+build.1';
+  edit(`${snapshot(options)}/metadata.json`, data => { data.tag = newer.tag; });
+  older.manifest.documentation = 'https://example.org/archive?x=1&y=2';
+  const pages = build(options);
+  const links = route => pages.get(route).links.map(link => link.url);
+  const base = 'https://github.com/Final/Project';
+  assert.ok(links(prior).includes(older.manifest.documentation));
+  assert.ok(links(prior).includes(`${base}/blob/${older.docs.sourceCommit}/README.md#start`));
+  assert.ok(links(current).includes(`${base}/blob/${newer.docs.sourceCommit}/file.md`));
+  assert.ok(links(current).includes(`${base}/tree/${newer.docs.sourceCommit}/src`));
+  assert.ok(links(current).includes('https://github.com/Other/Old/blob/main/file.md'));
+});
+
 test('a move keeps routes and approvals; withdrawals retain warnings but lose search and latest', t => {
   const options = guideFixture(t);
   const pkg = options.catalog.packages[0];

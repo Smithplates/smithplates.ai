@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { search } from '../assets/search.js';
@@ -56,6 +56,18 @@ test('publisher links preserve external path and fragment encodings', t => {
   });
   const page = build({ catalog: readCatalog(root), pluginRoot: workspace(t), outputRoot: workspace(t) }).get('/plugins/');
   for (const url of urls) assert.ok(page.links.some(link => link.url === url), url);
+});
+
+test('retired names point only to a known ID and cannot replace a current repository', t => {
+  const root = fixture(t);
+  mkdirSync(join(root, 'history'));
+  const store = aliases => writeFileSync(join(root, 'history/aliases.json'), JSON.stringify({ schemaVersion: 1, aliases }));
+  store({ 'old/tools': 100, 'earlier/tools': 100 });
+  assert.equal(readCatalog(root).aliases['earlier/tools'], 100);
+  for (const aliases of [{ 'old/tools': 999 }, { 'example/tools': 101 }, { 'Old/TOOLS': 100 }]) {
+    store(aliases);
+    assert.throws(() => readCatalog(root), /retired repository/);
+  }
 });
 
 test('one searchable page groups versions by publisher and retains warnings and model-only releases', t => {
