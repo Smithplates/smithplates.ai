@@ -1,0 +1,49 @@
+:root {
+  color: #242320;
+  background: #fffdf8;
+  font: 100%/1.6 system-ui, sans-serif;
+  --accent: #8f3519;
+  --rule: #d7d1c7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); max-width: 76rem; overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid #0054a3; outline-offset: 3px; }
+.skip { position: absolute; top: .5rem; transform: translateY(-150%); background: white; padding: .5rem; }
+.skip:focus { transform: none; }
+
+header, nav, dialog form { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; }
+header { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+header a { color: inherit; text-decoration: none; padding-block: .5rem; }
+header a:hover, [aria-current] { color: var(--accent); text-decoration: underline; }
+.brand { font-size: 1.35rem; font-weight: 750; margin-right: auto; }
+button, input { font: inherit; color: inherit; background: white; padding: .5rem .9rem; border: 1px solid #7b746a; border-radius: .35rem; }
+button { cursor: pointer; }
+button:hover { background: #f6ede4; }
+
+main, footer { max-width: 46rem; margin-inline: auto; }
+main { margin-block: clamp(2rem, 6vw, 5rem); font-size: 1.125rem; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 .5em; }
+h2 { margin: 1.6em 0 .6em; }
+ul, ol { padding-inline-start: 1.4em; }
+li + li { margin-top: .5em; }
+code { font: .94em/1.55 ui-monospace, monospace; }
+pre { overflow: auto; background: #272621; color: #fffbf3; padding: 1rem; border-radius: .35rem; }
+img { max-width: 100%; height: auto; }
+table { display: block; overflow: auto; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); padding: .5em; }
+footer { border-top: 1px solid var(--rule); padding: 1.5rem 0; }
+
+dialog { width: min(36rem, 92vw); color: inherit; padding: 1.25rem; border: 0; border-radius: .5rem; }
+dialog::backdrop { background: #15141399; }
+dialog form { justify-content: space-between; gap: .5rem; font-weight: 650; }
+dialog input { width: 100%; margin-top: 1rem; }
+dialog ul { list-style: none; padding: 0; }
+dialog a { display: block; padding: .5rem 0; }
+
+@media (max-width: 58rem) {
+  nav { order: 1; width: 100%; gap: .125rem 1rem; }
+}
