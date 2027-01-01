@@ -46,7 +46,7 @@ After installing dependencies and Chromium, the build and checks run offline. Th
 | Reviewed `content/plugins/<repositoryId>/<plugin>/<version>/` snapshots (`metadata.json` and `docs/`) | `/plugins/<repositoryId>/<plugin>/<version>/` |
 | Listed files in `assets/` | `/assets/` |
 
-The preview links to the upstream tutorials and lists bundled generators. The sample guide, article and plugin version live only in `test/fixtures/`. No plugin snapshots are active.
+The [plugin catalog](docs/catalog.md) reads the reviewed `sources/registry/` snapshot. Refresh it separately from documentation imports. The sample guide, article and plugin versions live only in tests.
 
 `src/build.mjs` builds one inventory of routes, sources, titles, anchors and links. `src/template.mjs` renders the page layout. Search reads `/search-index.json` from the same build, excluding the error page.
 
