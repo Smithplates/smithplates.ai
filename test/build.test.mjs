@@ -6,6 +6,8 @@ import { join, relative } from 'node:path';
 import { test } from 'node:test';
 import { search } from '../assets/search.js';
 import { build } from '../src/build.mjs';
+import { loadPluginGuides } from '../src/plugin-guides.mjs';
+import { readCatalog } from '../src/registry.mjs';
 import { createServer } from '../src/server.mjs';
 import { assets, pages, projectLink } from '../src/site.mjs';
 import { fixtures } from './fixtures/pages.mjs';
@@ -33,16 +35,18 @@ test('two clean builds produce only listed pages, assets and the same search dat
   writeFileSync(join(dist, 'obsolete.html'), 'obsolete');
   build({ outputRoot });
   assert.deepEqual(snapshot(dist), first);
+  const plugins = loadPluginGuides(readCatalog());
   const expected = [
-    ...pages.map(({ route }) => route.endsWith('/') ? join(route.slice(1), 'index.html') : route.slice(1)),
-    ...assets.map(({ route }) => join(route.slice(1))),
+    ...[...pages, ...plugins.pages].map(({ route }) => route.endsWith('/') ? join(route.slice(1), 'index.html') : route.slice(1)),
+    ...[...assets, ...plugins.assets].map(({ route }) => join(route.slice(1))),
     'search-index.json',
   ];
   assert.deepEqual([...first.keys()].sort(), expected.sort());
   const home = inventory.get('/');
   assert.ok(home.links.some(link => link.url === projectLink('smithplates:docs/tutorials/http.md')));
   const index = JSON.parse(first.get('search-index.json'));
-  assert.deepEqual(index.map(page => page.route), [...inventory.keys()].filter(route => route !== '/404.html'));
+  const indexed = [...inventory.values()].filter(page => page.route !== '/404.html' && page.searchable !== false);
+  assert.deepEqual(index.map(page => page.route), indexed.map(page => page.route));
   for (const { route } of fixtures) assert.ok(!inventory.has(route));
   assert.equal(search(index, '  SQLite   REPOSITORY ', '/')[0].route, '/guides/sqlite/');
   for (const [query, guide] of [

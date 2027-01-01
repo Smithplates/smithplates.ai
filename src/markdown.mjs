@@ -5,8 +5,8 @@ import { guideMarkdown, projectGuide } from './guide-markdown.mjs';
 const plain = new MarkdownIt({ html: false });
 export const escapeHtml = plain.utils.escapeHtml;
 
-export function renderMarkdown(markdown, { source, rewriteLink, [projectGuide]: guide }) {
-  const md = guide ? guideMarkdown : plain;
+export function renderMarkdown(markdown, { source, rewriteLink, onHeading, [projectGuide]: guide }, parser = plain) {
+  const md = guide ? guideMarkdown : parser;
   const env = { source, disclosures: 0, pipeline: guide?.path === 'docs/contributing/architecture.md' };
   const tokens = md.parse(markdown, env);
   if (env.disclosures) throw new Error(`${source}: unclosed <details>`);
@@ -27,7 +27,9 @@ export function renderMarkdown(markdown, { source, rewriteLink, [projectGuide]: 
     text.push(label);
     const previous = tokens[i - 1];
     if (previous?.type === 'heading_open') {
-      previous.attrSet('id', slugs.slug(label));
+      const id = slugs.slug(label);
+      onHeading?.(id, line);
+      previous.attrSet('id', id);
       if (previous.tag === 'h1') titles.push(label);
       else headings.push(label);
     }
@@ -37,7 +39,7 @@ export function renderMarkdown(markdown, { source, rewriteLink, [projectGuide]: 
       if (child.type !== 'link_open' && child.type !== 'image') continue;
       const image = child.type === 'image';
       const attr = image ? 'src' : 'href';
-      const context = { source, image, line };
+      const context = { source, image, line: child.sourceLine ?? line };
       child.attrSet(attr, rewriteLink(child.attrGet(attr), context));
     }
   }

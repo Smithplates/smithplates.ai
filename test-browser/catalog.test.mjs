@@ -11,7 +11,7 @@ import { violations } from './axe.mjs';
 
 test('filter registered releases by keyboard and read the same entries without scripts', async t => {
   const outputRoot = workspace(t);
-  build({ catalog: readCatalog(fixture(t)), outputRoot });
+  build({ catalog: readCatalog(fixture(t)), pluginRoot: workspace(t), outputRoot });
   const server = createServer(join(outputRoot, 'dist'));
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
