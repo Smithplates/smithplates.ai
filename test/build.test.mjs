@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
+import { test } from 'node:test';
+import { search } from '../assets/search.js';
+import { build } from '../src/build.mjs';
+import { createServer } from '../src/server.mjs';
+import { assets, pages, projectLink } from '../src/site.mjs';
+
+const fixtures = [
+  { route: '/guides/reports/', source: 'test/fixtures/guide.md' },
+  { route: '/blog/reports/', source: 'test/fixtures/post.md' },
+  { route: '/plugins/100/report/1.0.0/', source: 'test/fixtures/plugin/index.md' },
+];
+
+function workspace(t) {
+  const outputRoot = mkdtempSync(join(tmpdir(), 'smithplates-site-'));
+  t.after(() => rmSync(outputRoot, { recursive: true, force: true }));
+  return { outputRoot, dist: join(outputRoot, 'dist') };
+}
+
+function snapshot(dist) {
+  const files = new Map();
+  for (const file of readdirSync(dist, { recursive: true, withFileTypes: true })) {
+    if (file.isDirectory()) continue;
+    const path = join(file.parentPath, file.name);
+    files.set(relative(dist, path), readFileSync(path));
+  }
+  return files;
+}
+
+test('two clean builds produce only listed pages, assets and the same search data', t => {
+  const { outputRoot, dist } = workspace(t);
+  const inventory = build({ outputRoot });
+  const first = snapshot(dist);
+  writeFileSync(join(dist, 'obsolete.html'), 'obsolete');
+  build({ outputRoot });
+  assert.deepEqual(snapshot(dist), first);
+  const expected = [
+    ...pages.map(({ route }) => route.endsWith('/') ? join(route.slice(1), 'index.html') : route.slice(1)),
+    ...assets.map(({ route }) => join(route.slice(1))),
+    'search-index.json',
+  ];
+  assert.deepEqual([...first.keys()].sort(), expected.sort());
+  const home = inventory.get('/');
+  assert.ok(home.links.some(link => link.url === projectLink('smithplates:docs/tutorials/http.md')));
+  const index = JSON.parse(first.get('search-index.json'));
+  assert.deepEqual(index.map(page => page.route), [...inventory.keys()].filter(route => route !== '/404.html'));
+  for (const { route } of fixtures) assert.ok(!inventory.has(route));
+  assert.equal(search(index, '  SQLite   QUICKSTART ', '/')[0].route, '/get-started/');
+  assert.deepEqual(search(index, 'zzzz-no-results'), []);
+});
+
+test('guide, article and versioned plugin resolve directly and through local search', async t => {
+  const { outputRoot, dist } = workspace(t);
+  const inventory = build({ outputRoot, pages: [...pages, ...fixtures] });
+  const server = createServer(dist);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => server.close());
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const index = await (await fetch(origin + '/search-index.json')).json();
+  const matches = search(index, 'report');
+  for (const { route } of fixtures) {
+    const page = inventory.get(route);
+    assert.ok(matches.some(result => result.route === route && result.title === page.title));
+    const response = await fetch(origin + route + '?test');
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^text\/html/);
+    assert.equal(await response.text(), page.html);
+  }
+  assert.equal(search(index, 'report plugin')[0].route, fixtures[2].route);
+  assert.ok(inventory.get(fixtures[0].route).anchors.has('run-report'));
+  const css = await fetch(origin + '/assets/site.css', { method: 'HEAD' });
+  assert.equal(css.status, 200);
+  assert.match(css.headers.get('content-type'), /^text\/css/);
+  assert.equal(await css.text(), '');
+  for (const path of ['/missing/', '/test/fixtures/post.md', '/package.json']) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 404);
+    assert.equal(await response.text(), inventory.get('/404.html').html);
+  }
+});
+
+for (const [name, markdown, error] of [
+  ['missing page', '[Missing](/unknown/)', /missing page: \/unknown\//],
+  ['broken fragment', '[Missing](/guides/#absent)', /missing fragment: \/guides\/#absent/],
+  ['missing image', '![Plot](plot.png)', /missing or unsupported image: plot.png/],
+  ['remote image', '![Plot](https://example.org/plot.png)', /expected a local URL: https:/],
+  ['duplicate id', '## Main', /duplicate id "main"/],
+]) {
+  test(`build rejects ${name} and names the source file`, t => {
+    const { outputRoot } = workspace(t);
+    const extra = { route: '/extra/', source: 'extra.md', markdown: `# Test\n\n${markdown}` };
+    assert.throws(() => build({ outputRoot, pages: [...pages, extra] }), failure => {
+      assert.match(failure.message, /^extra\.md:/);
+      assert.match(failure.message, error);
+      return true;
+    });
+  });
+}
+
+test('route collisions report both files before overwriting output', t => {
+  const { outputRoot, dist } = workspace(t);
+  build({ outputRoot });
+  const previous = snapshot(dist);
+  const duplicate = { route: '/GUIDES/', source: 'other.md', markdown: '# Other' };
+  assert.throws(() => build({ outputRoot, pages: [...pages, duplicate] }),
+    /other\.md: duplicate route \/GUIDES\/ .*content\/guides\.md/);
+  const conflict = { ...duplicate, route: '/guides/Index.html/example/' };
+  assert.throws(() => build({ outputRoot, pages: [...pages, conflict] }),
+    /both a file and a directory: \/guides\/index\.html/);
+  assert.deepEqual(snapshot(dist), previous);
+});
