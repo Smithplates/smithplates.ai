@@ -50,7 +50,7 @@ export function build({ pages = sitePages, assets = siteAssets, outputRoot = roo
     Object.assign(page, inspectPage(page.html, page.source));
   }
   const index = entries.filter(page => page.route !== '/404.html')
-    .map(({ route, title, text }) => ({ route, title, text }));
+    .map(({ route, title, text, headings, keywords }) => ({ route, title, text, headings, keywords }));
   files.set('/search-index.json', JSON.stringify(index) + '\n');
   checkLinks(inventory, files);
   for (const { route, html } of entries) {

@@ -26,7 +26,14 @@ const siteAssets = [
 
 export function siteWithGuides(guides) {
   const authored = sitePages.map(page => ({ ...page, rewriteLink: guides.projectLink }));
-  return { pages: [...authored, ...guides.pages], assets: [...siteAssets, ...guides.assets] };
+  const labels = {
+    '/guides/http/': ['HTTP quickstart'],
+    '/guides/sqlite/': ['SQLite quickstart'],
+    '/guides/sql/migrations/': ['Forward migrations'],
+    '/guides/support/': ['Target matrix'],
+  };
+  const imported = guides.pages.map(page => ({ ...page, keywords: labels[page.route] }));
+  return { pages: [...authored, ...imported], assets: [...siteAssets, ...guides.assets] };
 }
 
 const guides = loadGuides(project);

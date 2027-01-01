@@ -45,6 +45,13 @@ test('two clean builds produce only listed pages, assets and the same search dat
   assert.deepEqual(index.map(page => page.route), [...inventory.keys()].filter(route => route !== '/404.html'));
   for (const { route } of fixtures) assert.ok(!inventory.has(route));
   assert.equal(search(index, '  SQLite   REPOSITORY ', '/')[0].route, '/guides/sqlite/');
+  for (const [query, guide] of [
+    ['SQLite quickstart', 'sqlite'], ['HTTP quickstart', 'http'], ['target matrix', 'support'],
+    ['No files generated', 'troubleshooting'], ['forward migrations', 'sql/migrations'],
+  ]) {
+    assert.equal(search(index, query, '/')[0].route, `/guides/${guide}/`, query);
+  }
+  assert.ok(inventory.get('/get-started/').links.some(link => link.url === projectLink('smithplates:archive')));
   assert.deepEqual(search(index, 'zzzz-no-results'), []);
 });
 

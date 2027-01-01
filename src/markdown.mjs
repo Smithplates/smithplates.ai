@@ -13,6 +13,7 @@ export function renderMarkdown(markdown, { source, rewriteLink, [projectGuide]: 
   const slugs = new GithubSlugger();
   const text = [];
   const titles = [];
+  const headings = [];
   let line = 1;
 
   for (const [i, token] of tokens.entries()) {
@@ -28,6 +29,7 @@ export function renderMarkdown(markdown, { source, rewriteLink, [projectGuide]: 
     if (previous?.type === 'heading_open') {
       previous.attrSet('id', slugs.slug(label));
       if (previous.tag === 'h1') titles.push(label);
+      else headings.push(label);
     }
 
     if (!rewriteLink) continue;
@@ -52,6 +54,7 @@ export function renderMarkdown(markdown, { source, rewriteLink, [projectGuide]: 
   }
   return {
     title: titles[0],
+    headings,
     body: body.replaceAll('<pre>', '<pre tabindex="0">'),
     text: text.join(' ').replace(/\s+/g, ' ').trim(),
   };

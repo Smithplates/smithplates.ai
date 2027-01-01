@@ -1,18 +1,25 @@
 export function search(pages, query, currentRoute) {
   const terms = query.trim().toLowerCase().split(/\s+/);
-  const matches = pages.filter(page => {
+  const phrase = terms.join(' ');
+  const matches = [];
+  for (const page of pages) {
     const text = page.text.toLowerCase();
-    return terms.every(term => text.includes(term));
-  });
-  function score(page) {
-    const titleMatch = terms.every(term => page.title.toLowerCase().includes(term));
-    return (titleMatch ? 2 : 0) + (page.route === currentRoute ? 0 : 1);
+    const headings = (page.headings ?? []).map(label => label.toLowerCase());
+    const title = page.title.toLowerCase();
+    const labels = (page.keywords ?? []).map(label => label.toLowerCase());
+    if (!terms.every(term => text.includes(term) || labels.some(label => label.includes(term)))) continue;
+    let score = page.route === currentRoute ? 0 : 1;
+    if (labels.includes(phrase)) score += 10;
+    if (phrase && terms.every(term => title.includes(term))) score += 8;
+    if (headings.includes(phrase)) score += 6;
+    if (phrase && text.includes(phrase)) score += 2;
+    matches.push({ page, score });
   }
-  return matches.sort((a, b) => score(b) - score(a));
+  return matches.sort((a, b) => b.score - a.score).map(match => match.page);
 }
 
 function excerpt(text, term) {
-  const hit = text.toLowerCase().indexOf(term);
+  const hit = Math.max(0, text.toLowerCase().indexOf(term));
   const start = text.lastIndexOf(' ', hit - 30) + 1;
   const end = text.indexOf(' ', hit + 80);
   return (start ? '…' : '') + (end === -1 ? text.slice(start) : text.slice(start, end) + '…');
