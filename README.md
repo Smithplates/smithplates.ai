@@ -24,6 +24,8 @@ npm run build
 npm run test:browser
 ```
 
+On a minimal Linux system, use `./node_modules/.bin/playwright install --with-deps chromium --only-shell` to install the required system libraries too. This can require administrator access.
+
 With Chromium already installed, skip the download and run `CHROMIUM_PATH=/usr/bin/chromium npm run test:browser` with the path to your executable.
 
 - Node tests compare clean builds, exercise the server and search, and check that broken links, fragments, images and route collisions fail the build.
