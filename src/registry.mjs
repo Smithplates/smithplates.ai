@@ -80,6 +80,7 @@ export function readCatalog(root = pin) {
   const index = read('plugin_db/search-index.json');
   const packages = [];
   const ids = new Set();
+  const names = new Set();
   const pending = new Set(Object.keys(approvals));
   const rows = [];
   for (const name of new Set(index.releases.map(row => row.repository))) {
@@ -90,6 +91,7 @@ export function readCatalog(root = pin) {
       Number.isSafeInteger(repositoryId) && repositoryId > 0 && !ids.has(repositoryId),
       `invalid package identity: ${name}`);
     ids.add(repositoryId);
+    names.add(name.toLowerCase());
     const versions = new Set();
     const tags = new Set();
     for (const release of releases) {
@@ -104,11 +106,22 @@ export function readCatalog(root = pin) {
     releases.sort((a, b) => compareVersions(b.manifest.version, a.manifest.version));
     packages.push(pkg);
   }
+  let aliases = {};
+  if (files.has('history/aliases.json')) {
+    const history = read('history/aliases.json');
+    aliases = history.aliases;
+    requirePin(history.schemaVersion === 1 && Object.keys(history).length === 2 &&
+      aliases && typeof aliases === 'object' && !Array.isArray(aliases), 'invalid alias history');
+    for (const [name, id] of Object.entries(aliases)) {
+      requirePin(isRepository(name) && name === name.toLowerCase() && !names.has(name) && ids.has(id),
+        `invalid retired repository: ${name}`);
+    }
+  }
   requirePin(!files.size, `unexpected files: ${[...files.keys()].join(', ')}`);
   requirePin(!pending.size, `unmatched approvals: ${[...pending].join(', ')}`);
   requirePin(isDeepStrictEqual(index, { schemaVersion: 1, releases: rows }),
     'search index does not match package records');
-  return { registryCommit, approvals, packages };
+  return { registryCommit, approvals, packages, aliases };
 }
 
 export function pluginRoute(repositoryId, plugin, version) {

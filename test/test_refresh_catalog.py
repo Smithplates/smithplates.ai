@@ -144,9 +144,20 @@ class RefreshTest(unittest.TestCase):
             },
         )
         self.assertNotIn("plugin_db/packages/example/tools.json", files)
+        self.assertEqual(files["history/aliases.json"], Path("history/aliases.json").read_bytes())
         self.assertIn(b"withdrawn", files["plugin_db/packages/final/tools.json"])
         self.refresh()
         self.assertEqual(files, self.files())
+
+    def test_moves_without_an_intervening_approval_keep_all_names(self):
+        self.snapshot("Next/Tools", ["example/tools"])
+        self.snapshot("Final/Tools", ["example/tools", "next/tools"])
+        self.refresh()
+        aliases = self.target / "history/aliases.json"
+        self.assertEqual(json.loads(aliases.read_bytes())["aliases"], {"example/tools": 100, "next/tools": 100})
+        aliases.unlink()
+        with self.assertRaisesRegex(ValueError, "site pin differs"):
+            self.refresh(check=True)
 
     def test_stale_consumer_package_cannot_replace_existing_pin(self):
         before = self.files()

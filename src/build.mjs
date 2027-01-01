@@ -4,6 +4,8 @@ import { dirname, join, posix, resolve } from 'node:path';
 import { addCatalog } from './catalog.mjs';
 import { checkLinks, inspectPage } from './check.mjs';
 import { renderMarkdown } from './markdown.mjs';
+import { loadPluginGuides } from './plugin-guides.mjs';
+import { readCatalog } from './registry.mjs';
 import * as site from './site.mjs';
 import { renderPage } from './template.mjs';
 
@@ -20,8 +22,29 @@ function readInput({ source, sha256 }) {
 }
 
 export function build({
-  pages = site.pages, assets = site.assets, project = site.project, outputRoot = root, catalog,
+  pages = site.pages, assets = site.assets, project = site.project, outputRoot = root, catalog, pluginRoot,
 } = {}) {
+  const inputs = { pages, assets, project, outputRoot };
+  if (!pages.some(page => page.route === '/plugins/')) return assemble(inputs);
+  catalog ??= readCatalog();
+  return assemble({ ...inputs, catalog, guides: loadPluginGuides(catalog, pluginRoot) });
+}
+
+// An unpublished checkout gets a separate local index and no catalog.
+export function buildPreview({ pages, assets }, outputRoot) {
+  const links = [...pages.values()].map(page => `- [${page.source.replaceAll('_', '\\_')}](${page.route})`);
+  const home = {
+    route: '/', source: 'preview', nav: true,
+    markdown: `# Local guide preview\n\n${links.join('\n')}\n\n## Repository files\n\n` +
+      'Links outside the guide point here during preview. Published links open the file at the release commit.',
+  };
+  return assemble({
+    pages: [home], assets: site.assets, project: site.project, outputRoot,
+    guides: { pages: pages.values(), assets },
+  });
+}
+
+function assemble({ pages, assets, project, outputRoot, guides, catalog }) {
   const inventory = new Map();
   const files = new Map();
   const claimed = new Map();
@@ -44,14 +67,24 @@ export function build({
     inventory.set(page.route, { ...page, ...renderMarkdown(markdown, page) });
   }
 
-  if (inventory.has('/plugins/')) addCatalog(inventory, catalog);
+  if (guides) {
+    for (const asset of guides.assets) {
+      claim(asset, assetRoute);
+      files.set(asset.route, asset.bytes);
+    }
+    for (const page of guides.pages) {
+      claim(page, pageRoute);
+      inventory.set(page.route, page);
+    }
+  }
+  if (catalog) addCatalog(inventory, catalog);
   const entries = [...inventory.values()];
   const navigation = entries.filter(page => page.nav);
   for (const page of entries) {
     page.html = renderPage(page, navigation, project);
     Object.assign(page, inspectPage(page.html, page.source));
   }
-  const index = entries.filter(page => page.route !== '/404.html')
+  const index = entries.filter(page => page.route !== '/404.html' && page.searchable !== false)
     .map(({ route, title, text, headings, keywords }) => ({ route, title, text, headings, keywords }));
   files.set('/search-index.json', JSON.stringify(index) + '\n');
   checkLinks(inventory, files);

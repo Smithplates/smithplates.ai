@@ -81,6 +81,7 @@ and correct the site or refresh from a corrected registry revision.
 | `metadata.json` | `registryCommit` (full lowercase SHA of the snapshot) and `approvals` |
 | `plugin_db/search-index.json` | Original v1 search rows at that commit, including withdrawals |
 | `plugin_db/packages/<owner>/<repo>.json` | Original v1 package records, with current lowercase paths; absent for an empty registry |
+| `history/aliases.json` | Original mapping of retired lowercase repository names to numeric IDs, when present |
 
 `approvals[String(releaseId)]` contains exactly `registryCommit` and
 `repository` from the **first** mainline commit containing that release.
@@ -90,9 +91,10 @@ Check that the site pin contains the expected approval and release evidence
 before proposing documentation. Stop for a refresh on missing or stale data.
 
 `readCatalog()` in [`src/registry.mjs`](../src/registry.mjs) returns
-`{ registryCommit, approvals, packages }`. `packages` is an array of v1
+`{ registryCommit, approvals, packages, aliases }`. `packages` is an array of v1
 package records with releases sorted by descending numeric manifest version.
 The offline reader checks identities, search rows, statuses and link schemes.
+`aliases` maps retired names to IDs, including moves between approvals.
 Use the refresh checker for exact bytes and Git history.
 
 For each opted-in plugin, `pluginMetadata(catalog, pkg, release, plugin)`

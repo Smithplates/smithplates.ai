@@ -18,7 +18,9 @@ let browser, server, origin;
 
 before(async () => {
   if (previews) mkdirSync(previews, { recursive: true });
-  build({ outputRoot, pages: [...pages, ...fixtures] });
+  const pluginRoot = join(outputRoot, 'empty');
+  mkdirSync(pluginRoot);
+  build({ outputRoot, pages: [...pages, ...fixtures], pluginRoot });
   server = createServer(join(outputRoot, 'dist')).listen(0, '127.0.0.1');
   await once(server, 'listening');
   origin = `http://127.0.0.1:${server.address().port}`;
